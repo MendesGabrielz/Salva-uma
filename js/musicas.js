@@ -1,6 +1,6 @@
 const MUSICAS = [
 {"ano":1970,"t":"Foi um Rio que passou em Minha Vida","a":"Paulinho da Viola","capa":"https://cdn-images.dzcdn.net/images/cover/ffbcf6a5f04899d8eacf0f88b398c49e/500x500-000000-80-0-0.jpg","dz":18112055},
-{"ano":1970,"t":"Pra frente Brasil","a":"Coral do Joab","capa":"https://cdn-images.dzcdn.net/images/cover/55bc15efee5bac20b97ea4dc78e2bdae/500x500-000000-80-0-0.jpg","dz":5150537},
+{"ano":1970,"t":"Pra frente Brasil","a":"Coral do Joab","capa":"https://cdn-images.dzcdn.net/images/cover/20437218aee51e0a1f77f26e63c54fd6/500x500-000000-80-0-0.jpg","dz":523818212},
 {"ano":1970,"t":"Jesus Cristo","a":"Roberto Carlos","capa":"https://cdn-images.dzcdn.net/images/cover/314664a80d1bf1ebdca810e6c9d111e5/500x500-000000-80-0-0.jpg","dz":4456747672},
 {"ano":1970,"t":"Madalena","a":"Elis Regina","capa":"https://cdn-images.dzcdn.net/images/cover/8753440941f04011bc10fe3e4a342134/500x500-000000-80-0-0.jpg","dz":10701710},
 {"ano":1970,"t":"Azul da Cor do Mar","a":"Tim Maia","capa":"https://cdn-images.dzcdn.net/images/cover/6fff1800943f08605efa4580b9006da3/500x500-000000-80-0-0.jpg","dz":543138072},
