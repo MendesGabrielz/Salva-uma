@@ -1,6 +1,6 @@
 1970|Foi um Rio que passou em Minha Vida|Paulinho da Viola
 1970|Pra frente Brasil|Coral do Joab|523818212
-1970|Jesus Cristo|Roberto Carlos
+1970|Jesus Cristo|Roberto Carlos|72319238
 1970|Madalena|Elis Regina
 1970|Azul da Cor do Mar|Tim Maia
 1970|BR-3|Tony Tornado e Trio Ternura
@@ -8,9 +8,9 @@
 1970|Menina|Paulinho Nogueira
 1970|Universo no teu corpo|Taiguara
 1970|Quero voltar pra bahia|Paulo Diniz
-1971|Detalhes|Roberto Carlos
+1971|Detalhes|Roberto Carlos|72317936
 1971|Tarde em Itapoã|Toquinho, Vinicius de Moraes e Marília Medalha|11059031
-1971|Você abusou|Antonio Carlos e Jocafi
+1971|Você abusou|Antonio Carlos e Jocafi|666929112
 1971|Ê Baiana|Clara Nunes
 1971|Menina da ladeira|João Só
 1971|Como 2 e 2|Gal Costa|78654802
@@ -19,23 +19,23 @@
 1971|Festa para um rei negro|Jair Rodrigues
 1971|O cafona|Marcos Valle
 1972|Ilu Ayê|Clara Nunes
-1972|Fio maravilha|Maria Alcina
+1972|Fio maravilha|Maria Alcina|347380921
 1972|Como vai você|Roberto Carlos
 1972|Summer Holiday|Terry Winter
 1972|Minha Madrinha, Mangueira Querida|Salgueiro
 1972|Águas de Março|Elis Regina
 1972|Tell me once again|Light Reflections
-1972|Oração a mãe menininha|Maria Bethânia e Gal Costa
+1972|Oração a mãe menininha|Maria Bethânia e Gal Costa|75739815
 1972|Das 200 pra lá|Eliana Pittman
 1972|Bloco Na Rua|Sérgio Sampaio
 1973|O vira|Secos & Molhados
 1973|Retalhos de Cetim|Benito Di Paula
-1973|Eu Só Quero Um Xodó|Gilberto Gil
+1973|Eu Só Quero Um Xodó|Gilberto Gil|904670012
 1973|Gostava tanto de você|Tim Maia
 1973|Ouro de tolo|Raul Seixas
 1973|Uma vida só (Pare de tomar a pílula)|Odair José
 1973|Esse cara|Maria Bethânia|4681154
-1973|Proposta|Roberto Carlos
+1973|Proposta|Roberto Carlos|72317962
 1973|Estrada da Vida|Milionário & José Rico
 1973|Eu Bebo Sim|Elizeth Cardoso
 1974|Feelings|Morris Albert
@@ -49,12 +49,12 @@
 1974|Manhãs de setembro|Vanusa
 1974|Vô bate pa tu|Baiano e Os Novos Caetanos
 1975|Moça|Wando
-1975|Além do horizonte|Roberto Carlos
+1975|Além do horizonte|Roberto Carlos|72319272
 1975|Moro Onde Não Mora Ninguém|Agepê
 1975|Paralelas|Vanusa
 1975|O mestre sala dos Mares|Elis Regina
 1975|Charlie Brown|Benito Di Paula
-1975|Fé Cega, Faca Amolada|Milton Nascimento & Beto Guedes
+1975|Fé Cega, Faca Amolada|Milton Nascimento & Beto Guedes|3332710
 1975|Severina Xique-Xique|Genival Lacerda
 1975|O Mar Serenou|Clara Nunes
 1975|1800 colinas|Beth Carvalho
@@ -68,19 +68,19 @@
 1976|Não deixe o Samba morrer|Alcione
 1976|Os Seus Botões|Roberto Carlos|103394066
 1976|Como Nossos Pais|Elis Regina
-1977|Amigo|Roberto Carlos
+1977|Amigo|Roberto Carlos|72317970
 1977|Sonhos|Peninha
 1977|Flor de Lis|Djavan
 1977|Menina de Cabelos Longos|Agepê
 1977|Arrombou a festa|Rita Lee
 1977|Romaria|Elis Regina
 1977|Maluco Beleza|Raul Seixas
-1977|Somos Todos Iguais Nesta Noite|Ivan Lins
+1977|Somos Todos Iguais Nesta Noite|Ivan Lins|9438272
 1977|Coleção|Cassiano
 1977|Jura secreta|Simone
 1978|Outra vez|Roberto Carlos
 1978|Sampa|Caetano Veloso
-1978|Dancing Days|As Frenéticas
+1978|Dancing Days|As Frenéticas|388719581
 1978|Não existe pecado ao sul do Equador|Ney Matogrosso
 1978|Cálice|Chico Buarque e Milton Nascimento
 1978|Folhetim|Gal Costa
@@ -89,7 +89,7 @@
 1978|Todo menino é um rei|Roberto Ribeiro
 1978|Sandra Rosa Madalena|Sidney Magal
 1979|O Bêbado e a Equilibrista|Elis Regina
-1979|Pai|Fábio Jr.
+1979|Pai|Fábio Jr.|104138612
 1979|Super Homem|Gilberto Gil|4244899861
 1979|Explode Coração|Maria Bethânia|4680112
 1979|Começar de novo|Simone
@@ -110,7 +110,7 @@
 1980|Coração bobo|Alceu Valença
 1981|Baila Comigo|Rita Lee
 1981|Nos bailes da vida|Milton Nascimento
-1981|Emoções|Roberto Carlos
+1981|Emoções|Roberto Carlos|72319294
 1981|Clarear|Roupa Nova|142751012
 1981|Palco|Gilberto Gil
 1981|Deixa Chover|Guilherme Arantes
@@ -148,26 +148,26 @@
 1984|Inútil|Ultraje a Rigor
 1984|Caminhoneiro|Roberto Carlos
 1984|Bete Balanço|Barão Vermelho
-1985|Dona|Roupa Nova
-1985|Um dia de domingo|Gal Costa e Tim Maia|122095102
+1985|Dona|Roupa Nova|15485834
+1985|Um dia de domingo|Tim Maia|122095102|122095102
 1985|Louras Geladas|RPM
 1985|Vitoriosa|Ivan Lins|137169454
 1985|Exagerado|Cazuza
 1985|Será|Legião Urbana
-1985|Nos Vamos Invadir Sua Praia|Ultraje a Rigor
+1985|Nos Vamos Invadir Sua Praia|Ultraje a Rigor|3926294801
 1985|Escrito nas Estrelas|Tetê Espíndola
 1985|De Volta pro Aconchego|Elba Ramalho
 1985|Tudo pode mudar|Metrô
 1986|Eduardo e Mônica|Legião Urbana
 1986|Quando Gira o Mundo|Fábio Jr.
 1986|Alagados|Os Paralamas do Sucesso|420261202
-1986|Sina|Djavan
+1986|Sina|Djavan|74617693
 1986|Aa uu|Titãs
 1986|Só Pro Meu prazer|Heróis da Resistência
 1986|Perigo|Zizi Possi
 1986|Só pra contrariar|Fundo de Quintal
 1986|Joga Fora|Sandra de Sá
-1986|Decadence Avec Elegance|Lobão e Os Ronaldos
+1986|Decadence Avec Elegance|Lobão e Os Ronaldos|61017828
 1987|Que País É Este|Legião Urbana|3529915
 1987|Um certo alguém|Lulu Santos
 1987|O Amor e o Poder|Rosana
@@ -179,9 +179,9 @@
 1987|Amanhã é 23|Kid Abelha|55606961
 1987|Homem Primata|Titãs
 1988|Faz Parte do Meu Show|Cazuza
-1988|Mordida De Amor (Love Bites)|Yahoo
+1988|Mordida De Amor (Love Bites)|Yahoo|827458072
 1988|Aquarela do Brasil|Gal Costa
-1988|Marvin (Patches)|Titãs
+1988|Marvin (Patches)|Titãs|36364131
 1988|Mais uma vez|Placa Luminosa
 1988|Tá combinado|Maria Bethânia
 1988|Odé e Adão|Luiz Caldas
@@ -198,7 +198,7 @@
 1989|Tieta|Luiz Caldas|144393348
 1989|Pais e Filhos|Legião Urbana
 1989|Bye Bye Tristeza|Sandra de Sá
-1990|Evidências|Chitãozinho & Xororó
+1990|Evidências|Chitãozinho & Xororó|1065668472
 1990|Prefixo de Verão|Banda Mel|513131092
 1990|Pense em mim|Leandro e Leonardo
 1990|Lambada|Kaoma
@@ -210,7 +210,7 @@
 1990|Era Um Garoto Que Como Eu Amava Os Beatles E Os Rolling Stones|Engenheiros Do Hawaii
 1991|É O Amor|Zezé Di Camargo & Luciano
 1991|Noite Preta|Vange Leonel
-1991|Swing da cor|Daniela Mercury
+1991|Swing da cor|Daniela Mercury|1458044572
 1991|Beija Eu|Marisa Monte
 1991|W/Brasil (Chama O Síndico)|Jorge Ben Jor
 1991|Suga Suga|João Penca e Seus Miquinhos Amestrados
@@ -224,14 +224,14 @@
 1992|Olha amor|Gian e Giovani
 1992|Brincar De Ser Feliz|Chitãozinho & Xororó
 1992|Temporal de amor|Leandro e Leonardo
-1992|Barracos (Escrombos)|Netinho
-1992|Com o pé na estrada|Sula Miranda
+1992|Barracos (Escrombos)|Netinho|4701614
+1992|Com o pé na estrada|Sula Miranda|1263722182
 1992|Está Em Pedaços|Zezé Di Camargo & Luciano
 1992|Ainda Lembro|Marisa Monte
 1993|Que se chama amor|Só Pra Contrariar
 1993|Tô legal|Grupo Raça
 1993|Lôrabúrra|Gabriel o Pensador
-1993|O Mais Belo Dos Belos|Daniela Mercury
+1993|O Mais Belo Dos Belos|Daniela Mercury|13258926
 1993|Faz Mais Uma Vez Comigo|Zezé Di Camargo & Luciano
 1993|Olhos Vermelhos|Negritude Jr.
 1993|Fera Ferida|Maria Bethânia
@@ -239,21 +239,21 @@
 1993|Amor Impossível|Raça Negra
 1993|O Cheiro Dela|João Paulo e Daniel
 1994|Eu Só Penso Em Você|Zezé Di Camargo & Luciano
-1994|Cartão postal|Olodum
+1994|Cartão postal|Olodum|694700
 1994|Essa tal liberdade|Só Pra Contrariar
-1994|Onde Você Mora?|Cidade Negra
+1994|Onde Você Mora?|Cidade Negra|71136025
 1994|Música de Rua|Daniela Mercury
 1994|Solidão que nada|Kid Abelha
 1994|Eu e Ela|Grupo Raça
-1994|Menina|Netinho
+1994|Menina|Netinho|4701612
 1994|Conto de Fadas|Negritude Jr
 1994|Esqueça (Forget Him)|Fábio Jr.
 1995|Pelados em Santos|Mamonas Assassinas
 1995|Eu me amarrei|João Paulo e Daniel
 1995|Lá Vem o Negão|Cravo e Canella
 1995|Catedral|Zélia Duncan
-1995|Na Boquinha Da Garrafa|Cia Do Pagode
-1995|Xô satanás|Asa de Águia
+1995|Na Boquinha Da Garrafa|Cia Do Pagode|1880360757
+1995|Xô satanás|Asa de Águia|15021228
 1995|Foi A Primeira Vez|Zezé Di Camargo & Luciano
 1995|Pacato Cidadão|Skank|13269959
 1995|Paparico|Molejo
@@ -305,12 +305,12 @@
 2000|Tô Te Filmando (Sorria)|Os travessos
 2000|Minha Razão de Viver|Araketu|13263993
 2000|A dor desse amor|KLB
-2000|Papo de Jacaré|P.O Box
+2000|Papo de Jacaré|P.O Box|1721811467
 2000|Você Virou Saudade|Só Pra Contrariar
 2000|Me Lambe|Raimundos
 2001|Quem De Nós Dois|Ana Carolina
 2001|Malandragem|Cássia Eller
-2001|Acima do sol|Skank
+2001|Acima do sol|Skank|14926079
 2001|Por te amar assim|Marlon e Maicon
 2001|Vou Te Procurar|Os Travessos
 2001|Minha Timidez|KLB
@@ -332,7 +332,7 @@
 2003|Tô Nem Aí|Luka
 2003|Mais Uma Vez|Renato Russo
 2003|Dois Rios|Skank
-2003|Amor Maior|Jota Quest
+2003|Amor Maior|Jota Quest|16186240
 2003|Ligação Urbana|Bruno & Marrone
 2003|Pra Mudar Minha Vida|Zezé Di Camargo & Luciano
 2003|Monalisa|Jorge Vercilo
@@ -353,7 +353,7 @@
 2005|Vamos fugir|Skank
 2005|Você sempre será|Marjorie Estiano
 2005|Um Minuto Para o Fim do Mundo|CPM 22
-2005|Cadê Meu Amor|Zeca Pagodinho
+2005|Cadê Meu Amor|Zeca Pagodinho|4703334
 2005|Festa no Apê|Latino
 2005|Sangue Bom|Marcelo D2|2904315531
 2005|Na Frente do Reto|O Rappa
@@ -372,7 +372,7 @@
 2007|Natiruts Reggae Power|Natiruts
 2007|Eu Sei|Papas da Língua
 2007|Deixo|Ivete Sangalo
-2007|Depois do Amor|Belo (part. Perlla)
+2007|Depois do Amor|Belo (part. Perlla)|13350344
 2007|Se Quiser|Tania Mara
 2007|Pra Não Morrer de Amor|Bruno & Marrone
 2007|Leilão|Cesar Menotti e Fabiano
@@ -388,14 +388,14 @@
 2008|Coisas que eu sei|Danni Carlos
 2008|Chega|Zezé Di Camargo e Luciano
 2008|Ciumenta|Cesar Menotti e Fabiano
-2009|Chora Me Liga|João Bosco e Vinícius
+2009|Chora Me Liga|João Bosco e Vinícius|3567685
 2009|Versos simples|Chimarruts
 2009|Borboletas|Victor & Leo
 2009|Agenda|Belo e Ornella
-2009|Não tente me impedir|Bruno e Marrone
+2009|Não tente me impedir|Bruno e Marrone|6087111
 2009|Sutilmente|Skank e Nando Reis
 2009|Me encontra|Charlie Brown Jr
-2009|Cadê Dalila|Ivete Sangalo
+2009|Cadê Dalila|Ivete Sangalo|572234822
 2009|Me Adora|Pitty
 2009|Paga Pau|Fernando & Sorocaba
 2010|Fugidinha|Michel Teló
@@ -414,7 +414,7 @@
 2011|Ai Se Eu Te Pego (Assim você me mata)|Michel Teló
 2011|Água de Oceano|Victor & Leo
 2011|Balada (Tchê Tchê Rere)|Gusttavo Lima
-2011|Acelera Aê|Ivete Sangalo
+2011|Acelera Aê|Ivete Sangalo|7087499
 2011|Abelha|João Bosco e Vinícius Part. Jorge e Mateus
 2011|A Gente Faz a Festa|Exaltasamba
 2011|Juras de Amor|Bruno & Marrone
@@ -423,12 +423,12 @@
 2012|Camaro amarelo|Munhoz e Mariano
 2012|Já Não Sei Mais Nada (Yo No Se Mañana)|Bruno & Marrone
 2012|Te Vivo|Luan Santana
-2012|Lê Lê Lê|João Neto e Frederico
+2012|Lê Lê Lê|João Neto e Frederico|16619093
 2012|É Tenso|Fernando & Sorocaba
 2012|Eu Sem Você|Paula Fernandes
-2012|Vem Ni Mim Dodge Ram|Israel Novaes part Gusttavo Lima
-2012|Não Me Perdoei|Victor & Leo
-2013|Vidro Fumê|Bruno & Marrone
+2012|Vem Ni Mim Dodge Ram|Israel Novaes part Gusttavo Lima|711682672
+2012|Não Me Perdoei|Victor & Leo|63249878
+2013|Vidro Fumê|Bruno & Marrone|56892231
 2013|Te esperando|Luan Santana Part. Giovanna Lancellotti
 2013|Vagalumes|Pollo (part. Ivo Mozart)|2220240687
 2013|Show das Poderosas|Anitta
@@ -437,7 +437,7 @@
 2013|Piradinha|Gabriel Valim
 2013|Um Ser Amor|Paula Fernandes
 2013|Esse cara sou eu|Roberto Carlos
-2013|Desencana|Thiaguinho
+2013|Desencana|Thiaguinho|79185145
 2014|Domingo de manhã|Marcos & Belutti
 2014|Cê Topa|Luan Santana
 2014|Os 10 Mandamentos do Amor|Eduardo Costa
@@ -452,7 +452,7 @@
 2015|Suíte 14|Henrique & Diego ft. Mc Guimê
 2015|Mudando de Assunto|Henrique e Juliano
 2015|Aquele 1%|Marcos & Belutti part. Wesley Safadão
-2015|Vai Vendo|Lucas Lucco
+2015|Vai Vendo|Lucas Lucco|113948690
 2015|Os Anjos Cantam|Jorge & Mateus
 2015|Que Sorte A Nossa|Matheus & Kauan
 2015|Bang|Anitta
@@ -475,14 +475,14 @@
 2017|Amante Não Tem Lar|Marília Mendonça
 2017|Loka|Simone & Simaria ft Anitta
 2017|Ar Condicionado no 15|Wesley Safadão
-2017|Bum Bum Tam Tam|MC Fioti
+2017|Bum Bum Tam Tam|MC Fioti|142124209
 2017|K.O.|Pabllo Vittar
 2017|Olha a Explosão|MC Kevinho
 2018|Apelido Carinhoso|Gusttavo Lima
 2018|Largado às Traças|Zé Neto e Cristiano
 2018|Ausência|Marília Mendonça
 2018|Mais amor e menos drama|Henrique e Juliano
-2018|Propaganda|Jorge e Mateus
+2018|Propaganda|Jorge e Mateus|463340522
 2018|Quem Ensinou Fui Eu|Maiara e Maraisa
 2018|Dona Maria|Thiago Brava ft. Jorge
 2018|Que Tiro Foi Esse|Jojo Todynho
@@ -508,7 +508,7 @@
 2020|Recairei|Os Barões da Pisadinha
 2020|Oh Juliana|MC Niack
 2020|Tudo OK|Thiaguinho MT, Mila, JS o Mão de Ouro
-2021|Facas|Diego e Victor Hugo ft Bruno e Marrone
+2021|Facas|Diego e Victor Hugo ft Bruno e Marrone|1100416582
 2021|Ficha limpa|Gusttavo Lima
 2021|Morena|Luan Santana
 2021|Batom de cereja|Israel e Rodolffo
@@ -548,7 +548,7 @@
 2024|Macetando|Ivete Sangalo, Ludmilla
 2024|MTG Quem Não Quer Sou Eu|DJ Topo, Seu Jorge
 2024|Let's Go 4|MC IG, DJ GBR|2448820055
-2025|Tubarões|Diego & Victor Hugo
+2025|Tubarões|Diego & Victor Hugo|3648749602
 2025|Opa Cadê Eu|Clayton & Romário
 2025|Me Ama ou Me Larga|Simone Mendes
 2025|Olha Onde Eu Tô|Ana Castela

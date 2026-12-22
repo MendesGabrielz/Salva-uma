@@ -18,17 +18,17 @@ async function pega(url) {
 }
 
 async function deezer(titulo, artista) {
-  const nome = artista.split(/,| ft\.? | part\.? | e | & /i)[0], t = semPar(titulo);
+  const nome = artista.split(/,| ft\.? | \(?part\.? /i)[0], t = semPar(titulo);
   for (const q of [`artist:"${nome}" track:"${t}"`, `${t} ${nome}`, `${t} ${artista}`]) {
     const j = await pega(`https://api.deezer.com/search?limit=50&q=${encodeURIComponent(q)}`);
     const nota = x => {
       const tudo = norm(x.title + ' ' + x.album.title + ' ' + x.artist.name);
-      return (norm(semPar(x.title)) === norm(t) ? 3 : 0) + x.rank / 1e6 * 2
-        - (/karaok|made popular|party tyme|cover|tribut|remix|instrumental|playback|sped up|slowed/.test(tudo) ? 8 : 0)
+      return (norm(semPar(x.title)) === norm(t) ? 3 : 0) + 6 * comum(x.artist.name, artista) + x.rank / 1e6 * 2
+        - (/karaok|made popular|party tyme|cover|tribut|remix|espanhol|instrumental|playback|sped up|slowed/.test(tudo) ? 8 : 0)
         - (/ao vivo|\blive\b|acustic/.test(tudo) ? 1.5 : 0)
         - (/sucessos|melhor|\bbest\b|essencial|\bhits\b|\bserie\b|\bmega\b|novela|selecao|colet|maxximum|perfil|\banos\b/.test(tudo) ? 1 : 0);
     };
-    const [m] = (j?.data || []).filter(x => x.preview && comum(t, x.title) >= .7 && comum(nome, x.artist.name + ' ' + x.title) >= .5).sort((a, b) => nota(b) - nota(a));
+    const [m] = (j?.data || []).filter(x => x.preview && x.duration > 60 && comum(t, x.title) >= .7 && comum(nome, x.artist.name + ' ' + x.title) >= .5).sort((a, b) => nota(b) - nota(a));
     if (m) return m;
   }
   return null;
