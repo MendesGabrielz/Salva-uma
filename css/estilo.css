@@ -1,0 +1,205 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+ul { list-style: none; padding: 0; }
+body { min-height: 100vh; color: #000; font: 500 1.0625rem/1.35 "Barlow Semi Condensed", "Arial Narrow", sans-serif; overflow-x: hidden; }
+#tela { min-height: 100vh; }
+h1, h2 { font-weight: 400; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
+button, select { font: inherit; font-weight: 700; line-height: 1.2; color: inherit; cursor: pointer; background: #fff; border: 2px solid #000; border-radius: 0; padding: .55rem .9rem; min-height: 44px; }
+button:disabled { opacity: .5; cursor: default; }
+.cheio { background: #000; color: #fff; }
+:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px #000; }
+.linha { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.creditos { font-size: .9375rem; max-width: 75ch; }
+.creditos a { color: inherit; }
+#aviso { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; background: #fff; color: #000; border: 2px solid #000; padding: .6rem 1rem; font-weight: 700; z-index: 6; }
+#aviso:empty { display: none; }
+
+/* ===== Peça básica: capa que toca ===== */
+.disco { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; background: none; }
+.disco img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #222; }
+.disco::after { content: "▶\FE0E"; position: absolute; z-index: 2; right: 0; bottom: 0; width: 42px; height: 42px; display: grid; place-items: center; background: #000; color: #fff; font: 1.05rem/1 sans-serif; }
+.disco.tocando::after { content: "❚❚"; background: #fff; color: #000; }
+.disco i { position: absolute; z-index: 3; left: 0; bottom: 0; height: 6px; width: 0; background: #fff; }
+.midia { position: absolute; }
+.nome { font-weight: 700; font-size: 1.125rem; line-height: 1.12; overflow-wrap: anywhere; }
+.artista { line-height: 1.2; margin-top: .15rem; }
+
+.grade { display: grid; gap: 1.75rem 1.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1240px; margin: 0 auto; padding: 1.75rem clamp(1rem, 3vw, 2rem) 3rem; }
+.musica { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.ficha { flex: 1; display: flex; flex-direction: column; padding-top: .6rem; }
+.salvar { margin-top: auto; width: 100%; }
+.ficha .artista { margin-bottom: .6rem; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem max(clamp(1rem, 3vw, 2rem), calc((100vw - 1240px) / 2 + 2rem)); }
+.ano { font-size: clamp(3.4rem, 9vw, 6.2rem); }
+.topo nav { margin-left: auto; }
+.topo button, .topo select { color: #000; }
+
+/* ===== Anos 70: o disco sai da capa ===== */
+body.vinil { background: #f0a21c; }
+.vinil .topo { background: radial-gradient(circle at 100% 130%, #5b2413 0 22%, #c8401b 0 32%, #f0a21c 0 42%, #fbe3b0 0 52%, #c8401b 0 62%, #5b2413 0); color: #fff; }
+.vinil .topo .recado, .vinil .topo .ano { background: #5b2413; box-shadow: 0 0 0 .5rem #5b2413; }
+.vinil .ano { font-family: "Shrikhand", serif; color: #fbe3b0; }
+.vinil .midia { inset: 3%; border-radius: 50%; background: radial-gradient(circle, #f0a21c 0 3%, #c8401b 0 17%, #000 0 19%, transparent 0), repeating-radial-gradient(circle, #111 0 2px, #333 3px 4px); }
+.vinil .midia::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 8%, #fff5 12%, transparent 16% 58%, #fff5 62%, transparent 66%); }
+.vinil .tocando { z-index: 4; }
+.vinil .tocando .midia { translate: 34% 0; }
+.vinil .disco img { box-shadow: 2px 2px 0 #5b2413; }
+.vinil .salvar { background: #5b2413; color: #fff; border: 0; border-radius: 99px; }
+
+/* ===== Anos 80: fita com etiqueta escrita à mão ===== */
+body.fita { background: #1fa59a; }
+.fita .topo { background: linear-gradient(#e4352b 0 20%, #f58220 0 40%, #ffd21f 0 60%, #e6418f 0 80%, #5a2d91 0) bottom / 100% 30px no-repeat #fff; padding-bottom: 46px; }
+.fita .ano { font-family: "Faster One", sans-serif; color: #5a2d91; }
+.musica.fita { background: #26262b; border-radius: 10px; padding: 9px; box-shadow: 0 4px 0 #0005; }
+.fita .disco img { aspect-ratio: 1; border-radius: 4px 4px 0 0; }
+.fita .disco { padding-bottom: 27%; background: #26262b; }
+.fita .midia { left: 12%; right: 12%; bottom: 3.5%; height: 15%; border-radius: 99px; background: #6b5d52; border: 3px solid #0c0c0e; }
+.fita .midia::before, .fita .midia::after { content: ""; position: absolute; top: 50%; height: 100%; aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, #26262b 0 28%, transparent 0), repeating-conic-gradient(#fff 0 30deg, #26262b 0 60deg); border: 3px solid #fff; }
+.fita .midia::before { left: 3%; } .fita .midia::after { right: 3%; }
+.fita .disco::after { bottom: 21.5%; }
+.fita .disco i { bottom: 21.5%; background: #ffd21f; }
+.fita .ficha { background: repeating-linear-gradient(transparent 0 25px, #9db7d6 25px 26px) 0 12px, linear-gradient(#e4352b 0 8px, #fffdf3 0); padding: 14px 9px 9px; border-radius: 3px; }
+.fita .nome, .fita .artista { font: 400 1.3rem/26px "Gochi Hand", cursive; color: #1b2f8a; margin-top: 0; }
+.fita .salvar { background: #e4352b; color: #fff; border: 0; border-radius: 4px; box-shadow: 0 4px 0 #8d1a13; }
+.fita .salvar:active { translate: 0 3px; box-shadow: 0 1px 0 #8d1a13; }
+
+/* ===== Anos 90: CD na lona azul do camelô ===== */
+body.cd { background: linear-gradient(90deg, transparent 49.8%, #0003 50%, #fff3 50.2%, transparent 50.6%) 0 0 / 420px 100%, linear-gradient(transparent 49.8%, #0003 50%, #fff3 50.2%, transparent 50.6%) 0 0 / 100% 380px, repeating-linear-gradient(90deg, #fff1 0 2px, transparent 2px 5px), repeating-linear-gradient(#0001 0 2px, transparent 2px 5px), #1d62c9; }
+.cd .topo { color: #fff; }
+.cd .ano { font-family: "Permanent Marker", cursive; font-size: clamp(2.8rem, 6.5vw, 4.6rem); color: #000; background: #fff200; padding: 1.7rem 2.1rem; margin: -.5rem 0 -1.2rem -.5rem; rotate: -5deg;
+  clip-path: polygon(50% 0, 58% 14%, 70% 4%, 74% 18%, 88% 12%, 87% 28%, 100% 33%, 91% 46%, 100% 60%, 88% 66%, 90% 84%, 75% 80%, 70% 97%, 58% 85%, 49% 100%, 41% 85%, 29% 96%, 26% 80%, 10% 86%, 13% 68%, 0 62%, 9% 48%, 0 34%, 13% 29%, 11% 12%, 26% 19%, 31% 3%, 42% 14%); }
+.cd .recado { font-size: 1.1875rem; font-weight: 700; }
+.cd .midia { inset: 4%; border-radius: 50%; background: radial-gradient(circle, #1d62c9 0 7%, #ddd 0 17%, #aaa 0 18%, transparent 0), conic-gradient(#e8e8e8, #b8e6ff, #f7c6ff, #fff3b0, #d5ffd0, #e8e8e8, #b8b8c8, #ffd0d0, #c6f0ff, #e8e8e8); }
+.cd .tocando { z-index: 4; }
+.cd .tocando .midia { translate: 0 -36%; }
+.cd .disco img { border-left: 14px solid #1c1c1c; outline: 2px solid #fff9; box-shadow: 0 5px 8px #0006; }
+.cd .disco::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(115deg, #fff6 0 18%, transparent 18.5% 24%, #fff3 24.5% 30%, transparent 30.5%); pointer-events: none; }
+.musica.cd:nth-child(3n) { rotate: 1.2deg; } .musica.cd:nth-child(4n+1) { rotate: -1.4deg; }
+.cd .ficha { background: #fff; margin: .5rem 0 0 14px; padding: .5rem .55rem .55rem; }
+.cd .nome { font: 400 1.0625rem/1.15 "Permanent Marker", cursive; }
+.cd .salvar { background: #ff5a00; border: 0; }
+
+/* ===== Anos 2000: Orkut aberto, MP3 baixando ===== */
+body.mp3 { background: #d4dded; font-family: Verdana, Tahoma, sans-serif; font-size: .875rem; }
+.mp3 .topo { background: #fff; border-bottom: 10px solid #a9bde0; }
+.mp3 .ano { font: 700 clamp(2.8rem, 7vw, 4.6rem)/1 Verdana, sans-serif; letter-spacing: -.07em; color: #d9117e; }
+.mp3 .recado { color: #1d4fa3; }
+.mp3 button, .mp3 select { font-family: Tahoma, Verdana, sans-serif; font-weight: 400; font-size: .875rem; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe5 86%, #d5d0c4); color: #000; }
+.musica.mp3 { font-family: Tahoma, Verdana, sans-serif; background: #ece9d8; border: 3px solid #0a51d8; border-top: 0; border-radius: 8px 8px 0 0; }
+.janela { display: block; margin: 0 -3px; padding: .35rem 1.9rem .4rem .5rem; font-size: .8125rem; font-weight: 700; color: #fff; text-shadow: 1px 1px #0a2a7a; background: linear-gradient(#3c8cf5, #0a51d8 18% 80%, #0a3fb0); border-radius: 8px 8px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+.janela::after { content: "×"; position: absolute; right: 5px; top: 50%; translate: 0 -50%; width: 19px; height: 19px; display: grid; place-items: center; background: #e2502b; border: 1px solid #fff; border-radius: 3px; font-size: 1rem; line-height: 1; }
+.musica.mp3 .disco { background: none; border: 0; border-radius: 0; padding: 7px 7px 23px; }
+.mp3 .disco::after { right: 7px; bottom: 23px; background: linear-gradient(#8fe07a, #2c9a1f); border: 1px solid #fff; border-radius: 50%; width: 40px; height: 40px; }
+.mp3 .disco.tocando::after { background: linear-gradient(#ffd58a, #ef8a13); color: #fff; }
+.mp3 .midia { left: 7px; right: 7px; bottom: 4px; height: 14px; background: #fff; border: 1px solid #7f9db9; }
+.mp3 .disco i { left: 9px; bottom: 6px; height: 10px; max-width: calc(100% - 18px); background: repeating-linear-gradient(90deg, #35c72e 0 7px, #fff 7px 9px); }
+.mp3 .ficha { padding: .35rem .5rem .5rem; }
+.mp3 .nome { font-size: .9375rem; line-height: 1.2; } .mp3 .artista { font-size: .8125rem; }
+
+/* ===== Anos 2010: paredão de som ===== */
+body.paredao { background: repeating-linear-gradient(90deg, #0000 0 46px, #0002 46px 48px), linear-gradient(#e31b23, #b10f45); }
+.paredao .topo { background: linear-gradient(#f7f7f7, #a9adb3 48%, #6e737b 52%, #d9dce0); border-bottom: 6px solid #2f3338; }
+.paredao .ano { font-family: "Bungee", sans-serif; color: #fff; background: #000; padding: .12em .25em .1em; color: #ffe600; font-size: clamp(2.8rem, 7vw, 4.8rem); }
+.paredao .recado { font-weight: 700; }
+.paredao .grade { gap: 6px; }
+.musica.paredao { background: radial-gradient(circle at 12px 12px, #b9bcc2 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 12px) 12px, #b9bcc2 0 4px, transparent 5px), radial-gradient(circle at 12px calc(100% - 12px), #b9bcc2 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #b9bcc2 0 4px, transparent 5px), repeating-linear-gradient(45deg, #17171b 0 2px, #222228 2px 4px); color: #fff; padding: 22px 16px 24px; border-radius: 6px; }
+.paredao .disco { border-radius: 50%; }
+.paredao .midia { inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, #3b3b43 0 3px, #141417 4px 8px); border: 5px solid #c9ccd1; }
+.paredao .disco img { border-radius: 50%; scale: .74; box-shadow: 0 0 0 7px #0c0c0e, 0 0 0 10px #55555e; }
+.paredao .disco::after { border-radius: 50%; background: #ffe600; color: #000; }
+.paredao .disco i { display: none; }
+.paredao .ficha { text-align: center; }
+.paredao .salvar { background: #ffe600; border: 0; border-radius: 4px; color: #000; }
+
+/* ===== Anos 2020: áudio no zap ===== */
+body.zap { background: radial-gradient(circle at 20px 24px, transparent 0 7px, #0b6b5722 7.5px 9px, transparent 9.5px) 0 0 / 72px 72px, linear-gradient(45deg, transparent 47%, #0b6b571c 48% 52%, transparent 53%) 36px 36px / 72px 36px, #bfe0cf; font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-size: .9375rem; }
+.zap .topo { background: #0b6b57; color: #fff; }
+.zap .ano { font: 700 clamp(2.4rem, 6vw, 3.6rem)/1 system-ui, "Segoe UI", sans-serif; }
+.zap button, .zap select { border-radius: 99px; border: 0; }
+
+.musica.zap { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: #fff; border-radius: 0 12px 12px 12px; padding: 7px; box-shadow: 0 1px 1px #0004; }
+.musica.zap::before { content: ""; position: absolute; left: -9px; top: 0; border: 9px solid transparent; border-top-color: #fff; border-right-width: 0; }
+.musica.zap:nth-child(even) { background: #d6f8c6; border-radius: 12px 0 12px 12px; }
+.musica.zap:nth-child(even)::before { left: auto; right: -9px; border-top-color: #d6f8c6; border-width: 9px 9px 9px 0; }
+.encaminhada { font-size: .8125rem; font-style: italic; color: #4d5a57; padding: 0 .2rem .3rem; }
+.encaminhada::before { content: "➦ "; font-style: normal; }
+.zap .disco { border-radius: 0; padding-bottom: 46px; background: none; }
+.zap .disco img { border-radius: 8px; }
+.zap .disco::after { left: 0; right: auto; bottom: 1px; width: 38px; height: 38px; border-radius: 50%; background: #0b8f6a; color: #fff; }
+.zap .midia { left: 48px; right: 4px; bottom: 7px; height: 26px; background: #7d908a; --onda: linear-gradient(#000 0 0);
+  mask: var(--onda) 0 50% / 3px 30%, var(--onda) 6px 50% / 3px 70%, var(--onda) 12px 50% / 3px 45%, var(--onda) 18px 50% / 3px 100%, var(--onda) 24px 50% / 3px 60%; mask-repeat: repeat-x; mask-size: 30px 30%, 30px 70%, 30px 45%, 30px 100%, 30px 60%; mask-image: linear-gradient(90deg, #000 3px, #0000 0), linear-gradient(90deg, #000 3px, #0000 0), linear-gradient(90deg, #000 3px, #0000 0), linear-gradient(90deg, #000 3px, #0000 0), linear-gradient(90deg, #000 3px, #0000 0); }
+.zap .tocando .midia { background: #0b8f6a; }
+.zap .disco i { left: 48px; bottom: 0; height: 3px; max-width: calc(100% - 52px); background: #0b8f6a; }
+.zap .ficha { padding: .4rem .2rem .1rem; }
+.zap .nome { font-size: 1rem; }
+.zap .salvar { background: #0b6b57; color: #fff; }
+
+.escolhida::after { content: "Salva!"; position: absolute; z-index: 5; top: -12px; right: -8px; rotate: 10deg; background: #fff; color: #d5202a; border: 3px solid #d5202a; padding: .1rem .5rem; font: 400 1.4rem/1.2 "Barrio", sans-serif; }
+
+/* ===== Muro pintado de show: início e campeã ===== */
+body.muro { background: linear-gradient(#0000 0 calc(100% - 128px), #ffcf00 0 calc(100% - 112px), #1746a2 0) fixed, radial-gradient(ellipse at 70% 20%, #fff 0, #0000 60%), #e6ebe9; }
+.muro #tela { max-width: 1240px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 2rem; }
+.muro-letra h1 { font: 400 clamp(5rem, 19.5vw, 15.5rem)/.86 "Barrio", Impact, sans-serif; color: #d5202a; text-shadow: .035em .035em 0 #ffcf00; margin-bottom: .1em; }
+.muro-letra p { font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.15; font-weight: 700; color: #1746a2; margin-bottom: 1rem; }
+.muro .cheio { background: #1746a2; border-color: #1746a2; font-size: 1.25rem; padding: .75rem 1.4rem; }
+.vitrine { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+.vitrine { align-items: end; }
+.vitrine .ficha .nome, .vitrine .ficha .artista { display: none; }
+.vitrine .salvar { font: 700 1rem/1.2 "Barlow Semi Condensed", sans-serif; padding: .5rem .2rem; }
+.muro .creditos { background: #fff; padding: .75rem 1rem; }
+.campea { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-top: 1.5rem; }
+.campea h1 { font-size: clamp(3rem, 9vw, 7.5rem); }
+.lambe { background: #fff; padding: 14px 14px 46px; rotate: -3deg; box-shadow: 0 2px 5px #0005; }
+
+/* ===== Álbum de figurinhas ===== */
+body.album { background: #ffcf00; }
+.capa-album { background: #1746a2; color: #fff; padding: 1.25rem max(clamp(1rem, 3vw, 2rem), calc((100vw - 1240px) / 2 + 2rem)) 1.5rem; border-bottom: 14px solid #0c9b4a; }
+.capa-album h1 { font: 400 clamp(3.2rem, 10vw, 7rem)/.9 "Barrio", Impact, sans-serif; }
+.capa-album p { font-size: 1.375rem; font-weight: 700; margin: .4rem 0 .9rem; }
+.capa-album button { color: #000; } .capa-album .cheio { background: #ffcf00; border-color: #ffcf00; }
+.pagina { max-width: 1240px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) .75rem; }
+.pagina h2 { font: 400 2.6rem/1 "Barrio", Impact, sans-serif; color: #d5202a; margin-bottom: .9rem; }
+.pagina ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+.figurinha { background: #fff; padding: 7px 7px 10px; border-radius: 7px; box-shadow: 1px 2px 3px #0005; text-align: center; }
+.figurinha:nth-child(3n+1) { rotate: -1.3deg; } .figurinha:nth-child(4n+2) { rotate: 1.6deg; } .figurinha:nth-child(5n) { rotate: -.7deg; }
+.figurinha b, .vazia b { display: block; font: 400 1.6rem/1.1 "Barrio", Impact, sans-serif; color: #0c9b4a; }
+.figurinha .nome { margin-top: .4rem; }
+.vazia { width: 100%; height: 100%; aspect-ratio: 4/5; background: #ffe27a; border: 2px dashed #8a6a00; border-radius: 7px; }
+.vazia b { font-size: 2.6rem; color: #8a6a00; }
+
+/* ===== Campo de várzea: deathmatch ===== */
+body.campo { background: repeating-linear-gradient(90deg, #2f9e3f 0 90px, #278c36 90px 180px); color: #fff; }
+.campo #tela { display: flex; flex-direction: column; }
+.placar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; background: #fff; color: #000; border-bottom: 6px solid #d5202a; padding: .8rem clamp(1rem, 3vw, 2rem); }
+.placar h1 { font: 400 clamp(2.2rem, 6vw, 4rem)/1 "Barrio", Impact, sans-serif; color: #d5202a; }
+.placar p { font-size: 1.25rem; font-weight: 700; } .placar button { margin-left: auto; }
+.duelo { flex: 1; position: relative; display: grid; grid-template-columns: minmax(0, 360px) 170px minmax(0, 360px); justify-content: center; align-items: center; gap: 1.5rem; margin: 14px; border: 5px solid #fff; padding: 1.5rem 1rem; }
+.duelo::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 5px solid #fff; translate: -50% 0; }
+.xis { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 5px solid #fff; border-radius: 50%; background: #2b953a; font: 400 7rem/1 "Barrio", Impact, sans-serif; }
+.time { position: relative; }
+.time .disco img { border: 6px solid #fff; }
+.time .nome { font-size: 1.625rem; margin-top: .6rem; } .time .artista { font-size: 1.1875rem; }
+.time .cheio { width: 100%; margin-top: .8rem; background: #ffcf00; color: #000; border: 0; font-size: 1.25rem; padding: .8rem; }
+
+@media (max-width: 1000px) { .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.1rem; } .vitrine { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topo nav { margin-left: 0; }
+  .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pagina ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+  .figurinha .nome { font-size: 1rem; } .figurinha .artista { font-size: .9375rem; }
+  .campea { grid-template-columns: 1fr; } .lambe { max-width: 300px; }
+  .duelo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; align-content: center; margin: 8px; padding: 1rem .6rem; }
+  .xis { grid-column: 1 / -1; grid-row: 1; width: 90px; justify-self: center; font-size: 3.6rem; }
+  .time .nome { font-size: 1.1875rem; } .time .cheio { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .midia { transition: translate .45s cubic-bezier(.3, .9, .3, 1); }
+  .disco i { transition: width .25s linear; }
+  .vinil .tocando .midia, .cd .tocando .midia { animation: gira 1.8s linear infinite .3s; }
+  .fita .tocando .midia::before, .fita .tocando .midia::after { animation: gira 2.4s linear infinite; }
+  .paredao .tocando img { animation: grave .46s ease-out infinite; }
+  @keyframes gira { to { rotate: 360deg; } }
+  @keyframes grave { 0% { scale: .74; } 18% { scale: .82; } 100% { scale: .74; } }
+}

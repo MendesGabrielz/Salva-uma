@@ -1,0 +1,255 @@
+const ANOS = [...new Set(MUSICAS.map(m => m.ano))];
+const DO_ANO = ANOS.map(ano => MUSICAS.filter(m => m.ano === ano));
+// Cada década tem o cenário do jeito que se ouvia música nela.
+const CENAS = { 197: 'vinil', 198: 'fita', 199: 'cd', 200: 'mp3', 201: 'paredao', 202: 'zap' };
+const cena = ano => CENAS[Math.floor(ano / 10)];
+const VAZIO = '-'.repeat(ANOS.length);
+const $ = s => document.querySelector(s);
+const tela = $('#tela');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+const guarda = (k, v) => { try { localStorage.setItem('salva-' + k, v); } catch {} };
+const le = k => { try { return localStorage.getItem('salva-' + k); } catch { return null; } };
+
+let escolhas = validaEscolhas(le('escolhas'), ANOS.length) || VAZIO;
+let atual = 0;
+let torneio = null;   // { fila, passou, base } com posições de ANOS; base = escolhas que entraram na chave
+const amigo = validaEscolhas(new URLSearchParams(location.hash.slice(1)).get('s'), ANOS.length);
+
+const salva = (base, i) => base[i] === '-' ? null : DO_ANO[i][+base[i]];
+const quantas = base => [...base].filter(c => c !== '-').length;
+
+/* ---------- Áudio ---------- */
+const audio = new Audio();
+let tocando = null;
+audio.ontimeupdate = () => { const i = $('.disco.tocando i'); if (i && audio.duration) i.style.width = audio.currentTime / audio.duration * 100 + '%'; };
+audio.onended = paraPrevia;
+
+function paraPrevia() {
+  audio.pause();
+  tocando = null;
+  document.querySelectorAll('.disco.tocando').forEach(d => { d.classList.remove('tocando'); d.setAttribute('aria-pressed', 'false'); d.querySelector('i').style.width = 0; });
+}
+
+// O endereço do trecho no Deezer vence em minutos, por isso é pedido na hora. JSONP porque a API não libera CORS.
+const trechos = new Map();
+function trecho(id) {
+  const salvo = trechos.get(id);
+  if (salvo && Date.now() - salvo.hora < 6e5) return salvo.url;
+  const url = new Promise((ok, erro) => {
+    const s = document.createElement('script'), nome = `dz${id}`;
+    const fim = f => v => { clearTimeout(prazo); s.remove(); window[nome] = () => {}; f(v); };
+    const falhou = fim(e => { trechos.delete(id); erro(e); });
+    const prazo = setTimeout(falhou, 8000);
+    window[nome] = j => j.preview ? fim(ok)(j.preview) : falhou();
+    s.onerror = falhou;
+    s.src = `https://api.deezer.com/track/${id}?output=jsonp&callback=${nome}`;
+    document.head.append(s);
+  });
+  trechos.set(id, { url, hora: Date.now() });
+  return url;
+}
+
+async function tocaPrevia(m, disco) {
+  if (tocando === m) return paraPrevia();
+  paraPrevia();
+  tocando = m;
+  disco.classList.add('tocando');
+  disco.setAttribute('aria-pressed', 'true');
+  try {
+    const url = await trecho(m.dz);
+    if (tocando !== m) return;   // trocou de música antes de carregar
+    audio.src = url;
+    await audio.play();
+  } catch (e) {
+    if (e?.name === 'AbortError' || tocando !== m) return;
+    paraPrevia();
+    avisa('Este trecho não carregou. Tente de novo.');
+  }
+}
+
+/* ---------- Telas ---------- */
+let sumir;
+function avisa(txt) { $('#aviso').textContent = txt; clearTimeout(sumir); sumir = setTimeout(() => $('#aviso').textContent = '', 3500); }
+
+function mostra(html, nome) {
+  paraPrevia();
+  document.body.className = nome;
+  tela.innerHTML = html;
+  scrollTo(0, 0);
+}
+
+const disco = (i, n) => { const m = DO_ANO[i][n]; return `<button class="disco" data-acao="previa" data-i="${i}" data-n="${n}" aria-pressed="false" aria-label="Tocar trecho de ${esc(m.t)}, ${esc(m.a)}"><span class="midia"></span><img src="${esc(m.capa)}" alt="" loading="lazy"><i></i></button>`; };
+const textos = m => `<p class="nome">${esc(m.t)}</p><p class="artista">${esc(m.a)}</p>`;
+const arquivo = m => m.t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') + '.mp3';
+const cartao = (i, n, botao, classe = '') => {
+  const m = DO_ANO[i][n], c = cena(m.ano);
+  const topo = c === 'mp3' ? `<span class="janela" aria-hidden="true">${arquivo(m)}</span>` : c === 'zap' ? '<span class="encaminhada" aria-hidden="true">Encaminhada</span>' : '';
+  return `<li class="musica ${c} ${classe}">${topo}${disco(i, n)}<div class="ficha">${textos(m)}${botao}</div></li>`;
+};
+
+function inicio() {
+  const n = quantas(escolhas);
+  const decadas = [['Vinil', 1970], ['Fita K7', 1980], ['CD de camelô', 1990], ['MP3', 2000], ['Paredão', 2010], ['Áudio no zap', 2020]];
+  mostra(`<div class="muro-letra">
+      <h1>Salva uma</h1>
+      <p>10 sucessos do Brasil por ano, de ${ANOS[0]} a ${ANOS.at(-1)}. Só um se salva.</p>
+      <div class="linha">
+        <button class="cheio" data-acao="continuar">${n && n < ANOS.length ? `Continuar em ${ANOS[escolhas.indexOf('-')]}` : n ? 'Ver meu álbum' : 'Começar em 1970'}</button>
+        ${n && n < ANOS.length ? '<button data-acao="resultado">Ver meu álbum</button>' : ''}
+        ${n > 1 ? '<button data-acao="mata">Deathmatch</button>' : ''}
+        ${n ? '<button data-acao="zerar">Começar do zero</button>' : ''}
+      </div>
+    </div>
+    <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="ano" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
+    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer.</p>`, 'muro');
+}
+
+const RECADOS = {
+  vinil: 'Puxe um disco da caixa e escute.', fita: 'Só cabe uma nesta fita.', cd: 'Pode testar antes de levar.',
+  mp3: 'Comunidade: Eu só salvo uma', paredao: 'Aumenta o som e escolhe uma.', zap: '10 áudios encaminhados'
+};
+
+function jogo(i) {
+  atual = i;
+  const c = cena(ANOS[i]);
+  mostra(`<header class="topo">
+      <h1 class="ano">${ANOS[i]}</h1>
+      <p class="recado">${RECADOS[c]}<br>${quantas(escolhas)} de ${ANOS.length} anos salvos</p>
+      <nav class="linha">
+        <button data-acao="ano" data-i="${i - 1}" ${i ? '' : 'hidden'}>Ano anterior</button>
+        <select id="ir-ano" aria-label="Ir para o ano">${ANOS.map((a, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${a}${escolhas[k] === '-' ? '' : ' ✓'}</option>`).join('')}</select>
+        <button data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? 'Próximo ano' : 'Ver meu álbum'}</button>
+        <button data-acao="inicio">Sair</button>
+      </nav>
+    </header>
+    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">${s ? 'Salva' : 'Salvar'}</button>`, s ? 'escolhida' : ''); }).join('')}</ul>`, c);
+}
+
+function resultado(base = escolhas, deAmigo = false) {
+  const n = quantas(base);
+  const decadas = [...new Set(ANOS.map(a => Math.floor(a / 10) * 10))];
+  mostra(`<header class="capa-album">
+      <h1>${deAmigo ? 'O álbum que te mandaram' : 'Meu álbum'}</h1>
+      <p>${n === ANOS.length ? 'Completo: 56 músicas salvas' : `${n} de ${ANOS.length} músicas salvas`}</p>
+      <div class="linha">${deAmigo ? '<button class="cheio" data-acao="continuar">Fazer o meu álbum</button>' : `
+        <button class="cheio" data-acao="imagem" ${n ? '' : 'disabled'}>Compartilhar imagem</button>
+        <button data-acao="link" ${n ? '' : 'disabled'}>Copiar link</button>
+        ${n < ANOS.length ? '<button data-acao="continuar">Continuar escolhendo</button>' : ''}`}
+        ${n > 1 ? `<button data-acao="mata" data-amigo="${deAmigo ? 1 : ''}">Deathmatch</button>` : ''}
+        <button data-acao="inicio">Início</button></div>
+    </header>
+    ${decadas.map(d => { const itens = ANOS.map((ano, i) => [ano, i]).filter(([ano, i]) => ano - ano % 10 === d && (!deAmigo || salva(base, i))); return itens.length ? `<section class="pagina"><h2>Anos ${String(d).slice(d < 2000 ? 2 : 0)}</h2><ul>${itens.map(([ano, i]) => { const m = salva(base, i); return m
+      ? `<li class="figurinha"><b>${ano}</b>${disco(i, +base[i])}${textos(m)}</li>`
+      : `<li><button class="vazia" data-acao="ano" data-i="${i}" aria-label="Escolher a música de ${ano}"><b>${ano}</b>Escolher</button></li>`; }).join('')}</ul></section>` : ''; }).join('')}`, 'album');
+}
+
+const nomeFase = n => n === 2 ? 'Final' : n <= 4 ? 'Semifinal' : n <= 8 ? 'Quartas de final' : n <= 16 ? 'Oitavas de final' : `${n} na disputa`;
+
+function mata() {
+  guarda('mata', JSON.stringify(torneio));
+  const { fila, passou, base } = torneio;
+  if (fila.length === 1) return campea(base, fila[0]);
+  const vivos = fila.length + passou.length * 2;   // quantas começaram esta fase
+  const lado = i => { const m = salva(base, i); return `<li class="time">${disco(i, +base[i])}${textos(m)}<p class="artista">${m.ano}</p><button class="cheio" data-acao="vence" data-i="${i}" aria-label="${esc(m.t)} vence">Essa vence</button></li>`; };
+  mostra(`<header class="placar"><h1>${nomeFase(vivos)}</h1><p>Duelo ${passou.length + 1} de ${Math.floor(vivos / 2)}</p><button data-acao="resultado">Sair</button></header>
+    <ul class="duelo">${lado(fila[0])}<li class="xis" aria-hidden="true">X</li>${lado(fila[1])}</ul>`, 'campo');
+}
+
+function campea(base, i) {
+  const m = salva(base, i);
+  mostra(`<div class="campea">
+      <div class="lambe">${disco(i, +base[i])}</div>
+      <div class="muro-letra"><h1>${esc(m.t)}</h1><p>${esc(m.a)}, ${m.ano}. É a campeã!</p>
+      <div class="linha"><button class="cheio" data-acao="imagem">Compartilhar imagem</button>
+      <button data-acao="revanche">Jogar outra vez</button><button data-acao="resultado">Ver meu álbum</button></div></div></div>`, 'muro');
+}
+
+/* ---------- Compartilhar ---------- */
+const meuLink = base => `${location.origin}${location.pathname}#s=${base}`;
+const carregaImg = src => new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+
+async function fazImagem(base, i) {
+  await Promise.all([document.fonts.load('80px "Barrio"'), document.fonts.load('700 40px "Barlow Semi Condensed"')]);
+  const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 }), x = c.getContext('2d');
+  x.fillStyle = '#f4f6f5'; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = '#1746a2'; x.fillRect(0, 1640, 1080, 280);
+  x.fillStyle = '#ffcf00'; x.fillRect(0, 1610, 1080, 30);
+  x.fillStyle = '#000'; x.textBaseline = 'top';
+  const escreve = (txt, y, tam, cor, fonte = '"Barrio"') => {
+    do x.font = `700 ${tam}px ${fonte}`; while (x.measureText(txt).width > 950 && --tam > 20);
+    if (fonte === '"Barrio"') { x.fillStyle = '#ffcf00'; x.fillText(txt, 60 + tam * .05, y + tam * .05); }
+    x.fillStyle = cor; x.fillText(txt, 60, y);
+  };
+  const texto = '"Barlow Semi Condensed"', m = i != null && salva(base, i);
+  escreve(m ? m.t : 'Salva uma', 100, 230, '#d5202a');
+  escreve(m ? `${m.a}, ${m.ano}` : 'Uma música do Brasil por ano.', 350, 58, '#1746a2', texto);
+  escreve(m ? 'É a minha campeã do Brasil' : 'E você, salva quais?', 420, 58, '#1746a2', texto);
+  escreve('Salva uma', 1700, 130, '#ffffff', texto);
+  const ids = ANOS.map((_, k) => k).filter(k => salva(base, k));
+  const col = ids.length > 30 ? 7 : ids.length > 12 ? 5 : ids.length > 4 ? 3 : 2;
+  const lado = Math.min(960 / col, 1060 / Math.ceil(ids.length / col));
+  const imgs = await Promise.all(ids.map(k => carregaImg(salva(base, k).capa)));
+  ids.forEach((k, n) => {
+    const px = 60 + n % col * lado, py = 520 + Math.floor(n / col) * lado, im = imgs[n];
+    if (im) { const s = Math.min(im.width, im.height); x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, px, py, lado, lado); }
+    else { x.fillStyle = '#000'; x.fillRect(px, py, lado, lado); }
+    x.font = `700 ${lado * .24}px "Barlow Semi Condensed"`;
+    const w = x.measureText(ANOS[k]).width + 12;
+    x.fillStyle = '#000'; x.fillRect(px, py + lado * .76, w, lado * .24);
+    x.fillStyle = '#fff'; x.fillText(ANOS[k], px + 6, py + lado * .77);
+  });
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+
+async function compartilhaImagem(botao) {
+  const fim = torneio?.fila.length === 1 && $('.campea');
+  const base = fim ? torneio.base : escolhas;
+  botao.disabled = true;
+  try {
+    const arq = new File([await fazImagem(base, fim ? torneio.fila[0] : null)], 'salva-uma.png', { type: 'image/png' });
+    const dados = { files: [arq], text: `Salvei uma música do Brasil por ano. Faz a sua: ${meuLink(base)}` };
+    // No computador baixa direto: o painel de compartilhar do Windows raramente leva a imagem adiante.
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.(dados)) await navigator.share(dados);
+    else {
+      const url = URL.createObjectURL(arq);
+      Object.assign(document.createElement('a'), { href: url, download: arq.name }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      avisa('Imagem baixada');
+    }
+  } catch (e) { if (e.name !== 'AbortError') avisa('A imagem não foi criada. Tente copiar o link.'); }
+  botao.disabled = false;
+}
+
+/* ---------- Cliques ---------- */
+const comecaMata = base => { torneio = { fila: embaralha(ANOS.map((_, i) => i).filter(i => base[i] !== '-')), passou: [], base }; mata(); };
+
+const acoes = {
+  previa: d => tocaPrevia(DO_ANO[d.dataset.i][d.dataset.n], d),
+  ano: d => +d.dataset.i < ANOS.length ? jogo(+d.dataset.i) : resultado(),
+  salvar: d => {
+    escolhas = trocaEscolha(escolhas, atual, d.dataset.n);
+    guarda('escolhas', escolhas);
+    atual + 1 < ANOS.length ? jogo(atual + 1) : resultado();
+  },
+  continuar: () => { history.replaceState(null, '', location.pathname); const i = escolhas.indexOf('-'); i < 0 ? resultado() : jogo(i); },
+  inicio: () => { history.replaceState(null, '', location.pathname); inicio(); },
+  resultado: () => resultado(),
+  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo?`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); jogo(0); } },
+  mata: d => {
+    const base = d.dataset.amigo ? amigo : escolhas;
+    let velho = null;
+    try { velho = JSON.parse(le('mata')); } catch {}
+    // Retoma a chave interrompida, desde que as escolhas sejam as mesmas.
+    if (velho?.base === base && velho.fila.length > 1) { torneio = velho; mata(); } else comecaMata(base);
+  },
+  revanche: () => comecaMata(torneio.base),
+  vence: d => { torneio = { ...venceDuelo(torneio, +d.dataset.i), base: torneio.base }; mata(); },
+  imagem: compartilhaImagem,
+  link: async () => { try { await navigator.clipboard.writeText(meuLink(escolhas)); avisa('Link copiado'); } catch { prompt('Copie o link:', meuLink(escolhas)); } }
+};
+document.addEventListener('click', e => { const d = e.target.closest('[data-acao]'); if (d) acoes[d.dataset.acao](d); });
+document.addEventListener('change', e => { if (e.target.id === 'ir-ano') jogo(+e.target.value); });
+window.addEventListener('hashchange', () => location.reload());
+
+amigo ? resultado(amigo, true) : inicio();
