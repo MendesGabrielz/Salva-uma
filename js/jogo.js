@@ -69,10 +69,13 @@ async function tocaPrevia(m, disco) {
 }
 
 /* ---------- Telas ---------- */
+let show = null;   // apresentação em curso: { i, n, cartas, prazo }
 let sumir;
 function avisa(txt) { $('#aviso').textContent = txt; clearTimeout(sumir); sumir = setTimeout(() => $('#aviso').textContent = '', 3500); }
 
 function mostra(html, nome) {
+  clearTimeout(show?.prazo);
+  show = null;
   paraPrevia();
   document.body.className = nome;
   tela.innerHTML = html;
@@ -102,7 +105,7 @@ function inicio() {
       </div>
     </div>
     <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="ano" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
-    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer.</p>`, 'muro');
+    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>`, 'muro');
 }
 
 const RECADOS = {
@@ -110,7 +113,7 @@ const RECADOS = {
   mp3: 'Comunidade: Eu só salvo uma', paredao: 'Aumenta o som e escolhe uma.', zap: '10 áudios encaminhados'
 };
 
-function jogo(i) {
+function jogo(i, votou = false) {
   atual = i;
   const c = cena(ANOS[i]);
   mostra(`<header class="topo">
@@ -123,7 +126,78 @@ function jogo(i) {
         <button data-acao="inicio">Sair</button>
       </nav>
     </header>
-    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">${s ? 'Salva' : 'Salvar'}</button>`, s ? 'escolhida' : ''); }).join('')}</ul>`, c);
+    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">${s ? 'Salva' : 'Salvar'}</button>`, s ? 'escolhida' : ''); }).join('')}</ul>
+    <div id="barra" role="status"></div>`, c);
+  if (escolhas[i] !== '-') mostraVotos(i, votou);
+  else if (!vistos.has(i)) apresenta(i);
+}
+
+const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : resultado();
+
+/* ---------- Apresentação: uma música por vez, no meio da tela ---------- */
+const vistos = new Set();
+const SEGUNDOS = 5;
+
+function apresenta(i) {
+  vistos.add(i);
+  show = { i, n: -1, cartas: [...document.querySelectorAll('.grade .musica')] };
+  document.body.classList.add('mostrando');
+  DO_ANO[i].forEach(m => trecho(m.dz).catch(() => {}));   // deixa os endereços prontos para não haver silêncio
+  proxima();
+}
+
+async function proxima() {
+  const s = show, antes = s.cartas[s.n];
+  clearTimeout(s.prazo);
+  paraPrevia();
+  if (antes) { antes.classList.remove('palco'); antes.style.translate = antes.style.scale = ''; }
+  const n = ++s.n, carta = s.cartas[n];
+  if (!carta) return encerraShow();
+  const r = carta.getBoundingClientRect(), escala = Math.min(innerHeight * .72 / r.height, innerWidth * .82 / r.width, 2.2);
+  carta.style.translate = `${innerWidth / 2 - r.left - r.width / 2}px ${innerHeight / 2 - 34 - r.top - r.height / 2}px`;
+  carta.style.scale = escala;
+  carta.classList.add('visto', 'palco');
+  $('#barra').innerHTML = `<span>${n + 1} de ${s.cartas.length}. Clique para a próxima</span><button data-acao="todas">Mostrar todas</button>`;
+  const m = DO_ANO[s.i][n];
+  await tocaPrevia(m, carta.querySelector('.disco'));
+  if (show === s && s.n === n) s.prazo = setTimeout(proxima, (tocando === m ? SEGUNDOS : 2) * 1000);
+}
+
+function encerraShow() {
+  clearTimeout(show.prazo);
+  paraPrevia();
+  show.cartas.forEach(c => { c.classList.remove('palco'); c.style.translate = c.style.scale = ''; });
+  show = null;
+  document.body.classList.remove('mostrando');
+  $('#barra').innerHTML = '<span>Qual você salva?</span>';
+}
+
+/* ---------- Votos ---------- */
+const novoId = () => { const v = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`; guarda('id', v); return v; };
+const eu = le('id') || novoId();
+
+async function mostraVotos(i, votou) {
+  const grade = $('.grade'), barra = $('#barra'), dz = salva(escolhas, i).dz;
+  const seguir = `<button class="cheio" data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? `Ir para ${ANOS[i + 1]}` : 'Ver meu álbum'}</button>`;
+  barra.innerHTML = `<span>Contando os votos…</span>${seguir}`;
+  let votos;
+  try {
+    // Repetir o mesmo voto não soma: serve também para reler o placar de um ano já votado.
+    const r = await fetch('/api/votos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ano: ANOS[i], dz, id: eu }), signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error(r.status);
+    votos = (await r.json()).votos;
+  } catch {
+    if (!grade.isConnected) return;
+    if (votou) return avanca(i);   // sem placar, o jogo segue normalmente
+    barra.innerHTML = `<span>Os votos não carregaram.</span>${seguir}`;
+    return;
+  }
+  if (!grade.isConnected) return;
+  const conta = DO_ANO[i].map(m => votos[m.dz] || 0), total = conta.reduce((a, b) => a + b, 0), maior = Math.max(...conta);
+  const pct = conta.map(c => Math.round(c / total * 100));
+  grade.querySelectorAll('.salvar').forEach((b, n) => b.insertAdjacentHTML('beforebegin', `<p class="votos ${conta[n] === maior ? 'lider' : ''}" style="--p:${pct[n]}%"><b>${pct[n]}%</b></p>`));
+  const meu = pct[+escolhas[i]];
+  barra.innerHTML = `<span>${total === 1 ? `Você abriu a votação de ${ANOS[i]}` : `${meu}% salvaram a mesma que você, em ${total.toLocaleString('pt-BR')} votos`}</span>${seguir}`;
 }
 
 function resultado(base = escolhas, deAmigo = false) {
@@ -227,10 +301,11 @@ const comecaMata = base => { torneio = { fila: embaralha(ANOS.map((_, i) => i).f
 const acoes = {
   previa: d => tocaPrevia(DO_ANO[d.dataset.i][d.dataset.n], d),
   ano: d => +d.dataset.i < ANOS.length ? jogo(+d.dataset.i) : resultado(),
+  todas: () => { show.cartas.forEach(c => c.classList.add('visto')); encerraShow(); },
   salvar: d => {
     escolhas = trocaEscolha(escolhas, atual, d.dataset.n);
     guarda('escolhas', escolhas);
-    atual + 1 < ANOS.length ? jogo(atual + 1) : resultado();
+    jogo(atual, true);
   },
   continuar: () => { history.replaceState(null, '', location.pathname); const i = escolhas.indexOf('-'); i < 0 ? resultado() : jogo(i); },
   inicio: () => { history.replaceState(null, '', location.pathname); inicio(); },
@@ -248,7 +323,15 @@ const acoes = {
   imagem: compartilhaImagem,
   link: async () => { try { await navigator.clipboard.writeText(meuLink(escolhas)); avisa('Link copiado'); } catch { prompt('Copie o link:', meuLink(escolhas)); } }
 };
-document.addEventListener('click', e => { const d = e.target.closest('[data-acao]'); if (d) acoes[d.dataset.acao](d); });
+document.addEventListener('click', e => {
+  if (show && !e.target.closest('[data-acao=todas]')) return proxima();
+  const d = e.target.closest('[data-acao]'); if (d) acoes[d.dataset.acao](d);
+});
+document.addEventListener('keydown', e => {
+  if (!show) return;
+  if (e.key === 'Escape') acoes.todas();
+  else if (e.key === 'ArrowRight') proxima();
+});
 document.addEventListener('change', e => { if (e.target.id === 'ir-ano') jogo(+e.target.value); });
 window.addEventListener('hashchange', () => location.reload());
 

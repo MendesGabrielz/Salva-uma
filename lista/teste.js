@@ -13,4 +13,20 @@ for (let n = 2; n <= 56; n++) {
 assert.equal(validaEscolhas('12-', 3), '12-');
 for (const ruim of ['12', '12x', '', null, '<b>']) assert.equal(validaEscolhas(ruim, 3), null);
 assert.equal(trocaEscolha('---', 1, '7'), '-7-');
-console.log('ok');
+
+// Votos: recusa entrada ruim antes de tocar no banco e monta a resposta certa.
+(async () => {
+  const votos = require('../api/votos.js'), boa = { ano: 1970, dz: MUSICAS[0].dz, id: 'teste-1234' };
+  let pedido = null, volta = { result: [String(boa.dz), '3'] };
+  global.fetch = async (url, o) => { pedido = JSON.parse(o.body); return { ok: true, json: async () => volta }; };
+  const chama = async (body, method = 'POST') => { const r = { setHeader() {}, status(s) { this.s = s; return this; }, json(j) { this.j = j; } }; pedido = null; await votos({ method, body, headers: {} }, r); return r; };
+  delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.KV_REST_API_URL;
+  assert.equal((await chama(boa)).s, 503);
+  process.env.KV_REST_API_URL = 'http://x'; process.env.KV_REST_API_TOKEN = 'y';
+  assert.equal((await chama(boa, 'GET')).s, 405);
+  for (const ruim of [undefined, {}, { ...boa, ano: 1971 }, { ...boa, dz: String(boa.dz) }, { ...boa, id: 'a b' }, { ...boa, id: 5 }]) { assert.equal((await chama(ruim)).s, 400); assert.equal(pedido, null); }
+  const r = await chama(boa);
+  assert.equal(r.s, 200); assert.equal(r.j.votos[boa.dz], 3); assert.equal(pedido[3], 'votos:1970');
+  volta = { result: null }; assert.equal((await chama(boa)).s, 429);
+  console.log('ok');
+})();

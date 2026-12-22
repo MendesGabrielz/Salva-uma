@@ -560,3 +560,4 @@ const MUSICAS = [
 {"ano":2025,"t":"Resenha do Arrocha","a":"J. Eskine","capa":"https://cdn-images.dzcdn.net/images/cover/30dfcff214b74c8308fd7cfdce529fc6/500x500-000000-80-0-0.jpg","dz":3105164311},
 {"ano":2025,"t":"Fui Mlk","a":"Nilo, MC Paiva","capa":"https://cdn-images.dzcdn.net/images/cover/0234931a05379014d3289d12595cc6bc/500x500-000000-80-0-0.jpg","dz":3098790811}
 ];
+if (typeof module !== "undefined") module.exports = MUSICAS;   // usado por api/votos.js

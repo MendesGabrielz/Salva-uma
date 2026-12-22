@@ -36,10 +36,10 @@ async function deezer(titulo, artista) {
 
 (async () => {
   let antes = [];
-  try { antes = JSON.parse(fs.readFileSync(ARQ, 'utf8').replace(/^const MUSICAS = |;\s*$/g, '')); } catch {}
+  try { antes = require(ARQ); } catch {}
   const linhas = fs.readFileSync(__dirname + '/lista.txt', 'utf8').split('\n').filter(l => l.trim()).map(l => l.trim().split('|'));
   const saida = [], sem = [];
-  const grava = () => fs.writeFileSync(ARQ, 'const MUSICAS = [\n' + saida.filter(Boolean).map(m => JSON.stringify(m)).join(',\n') + '\n];\n');
+  const grava = () => fs.writeFileSync(ARQ, 'const MUSICAS = [\n' + saida.filter(Boolean).map(m => JSON.stringify(m)).join(',\n') + '\n];\nif (typeof module !== "undefined") module.exports = MUSICAS;   // usado por api/votos.js\n');
   let prox = 0;
   // 4 buscas por vez, com pausa: o Deezer aceita 50 pedidos a cada 5 s.
   await Promise.all(Array.from({ length: 4 }, async () => {
