@@ -98,10 +98,10 @@ function mostra(html, nome) {
 const disco = (i, n) => { const m = DO_ANO[i][n]; return `<button class="disco" data-acao="previa" data-i="${i}" data-n="${n}" aria-pressed="false" aria-label="Tocar trecho de ${esc(m.t)}, ${esc(m.a)}"><span class="midia"></span><img src="${esc(m.capa)}" alt="" loading="lazy"><i></i></button>`; };
 const textos = m => `<p class="nome">${esc(m.t)}</p><p class="artista">${esc(m.a)}</p>`;
 const arquivo = m => m.t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') + '.mp3';
-const cartao = (i, n, botao, classe = '') => {
+const cartao = (i, n, botao, classe = '', selo = '') => {
   const m = DO_ANO[i][n], c = cena(m.ano);
   const topo = c === 'mp3' ? `<span class="janela" aria-hidden="true">${arquivo(m)}</span>` : c === 'zap' ? '<span class="encaminhada" aria-hidden="true">Encaminhada</span>' : '';
-  return `<li class="musica ${c} ${classe}">${topo}${disco(i, n)}<div class="ficha">${textos(m)}${botao}</div></li>`;
+  return `<li class="musica ${c} ${classe}">${topo}${disco(i, n)}<div class="ficha">${textos(m)}${botao}</div>${selo}</li>`;
 };
 
 function inicio() {
@@ -149,7 +149,7 @@ function jogo(i, votou = false) {
         <button data-acao="inicio">Sair</button>
       </nav>
     </header>
-    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, escolhas[i] === '-' ? `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">Salvar</button>` : s ? `<a class="spotify" href="${noSpotify(m)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(m.t)} no Spotify">Abrir no Spotify</a>` : '', s ? 'escolhida' : ''); }).join('')}</ul>
+    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, escolhas[i] === '-' ? `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">Salvar</button>` : '', s ? 'escolhida' : '', escolhas[i] === '-' ? '' : `<a class="spotify" href="${noSpotify(m)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(m.t)} no Spotify" title="Abrir no Spotify">${LOGO_SPOTIFY}</a>`); }).join('')}</ul>
     <div id="barra" role="status"></div>`, c);
   if (escolhas[i] !== '-') mostraVotos(i, votou);
   else if (!vistos.has(i)) apresenta(i);
@@ -157,6 +157,7 @@ function jogo(i, votou = false) {
 
 const fim = () => daParaComparar() ? combina() : resultado();
 const rotuloFim = () => daParaComparar() ? 'Ver se combinam' : 'Ver meu álbum';
+const LOGO_SPOTIFY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
 // shortcut: abre a busca, não a faixa exata; guardar o id do Spotify na lista se a versão errada incomodar.
 const noSpotify = m => 'https://open.spotify.com/search/' + encodeURIComponent(`${m.t} ${m.a}`);
 const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : fim();
