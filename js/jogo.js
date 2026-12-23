@@ -124,7 +124,11 @@ function inicio() {
       </div>
     </div>
     <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="pular" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
-    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>`, 'muro');
+    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>
+    <footer class="assina"><b>Feito por Gabriel Mendes</b>
+      <a href="https://www.instagram.com/mendes_gabrielz/" target="_blank" rel="noopener">Instagram: @mendes_gabrielz</a>
+      <a href="https://github.com/MendesGabrielz" target="_blank" rel="noopener">GitHub: MendesGabrielz</a>
+      <a href="mailto:gm808397@gmail.com">gm808397@gmail.com</a></footer>`, 'muro');
 }
 
 const RECADOS = {
@@ -145,7 +149,7 @@ function jogo(i, votou = false) {
         <button data-acao="inicio">Sair</button>
       </nav>
     </header>
-    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, escolhas[i] === '-' ? `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">Salvar</button>` : '', s ? 'escolhida' : ''); }).join('')}</ul>
+    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, escolhas[i] === '-' ? `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">Salvar</button>` : s ? `<a class="spotify" href="${noSpotify(m)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(m.t)} no Spotify">Abrir no Spotify</a>` : '', s ? 'escolhida' : ''); }).join('')}</ul>
     <div id="barra" role="status"></div>`, c);
   if (escolhas[i] !== '-') mostraVotos(i, votou);
   else if (!vistos.has(i)) apresenta(i);
@@ -153,6 +157,8 @@ function jogo(i, votou = false) {
 
 const fim = () => daParaComparar() ? combina() : resultado();
 const rotuloFim = () => daParaComparar() ? 'Ver se combinam' : 'Ver meu álbum';
+// shortcut: abre a busca, não a faixa exata; guardar o id do Spotify na lista se a versão errada incomodar.
+const noSpotify = m => 'https://open.spotify.com/search/' + encodeURIComponent(`${m.t} ${m.a}`);
 const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : fim();
 
 /* ---------- Apresentação: uma música por vez, no meio da tela ---------- */

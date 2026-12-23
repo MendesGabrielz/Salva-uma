@@ -152,6 +152,9 @@ body.zap { background: radial-gradient(circle at 20px 24px, transparent 0 7px, #
 .votos::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #fff; }
 .votos.lider::before { background: #ffcf00; }
 .votos b { position: relative; display: block; padding: 0 .5rem; font: 700 1.25rem/34px "Barlow Semi Condensed", sans-serif; text-align: left; }
+.spotify { display: grid; place-items: center; min-height: 44px; margin-top: auto; padding: .4rem; border-radius: 99px; background: #1ed760; color: #000; font: 700 1rem/1.1 "Barlow Semi Condensed", sans-serif; text-align: center; text-decoration: none; }
+.spotify:hover { background: #3be477; }
+.spotify + .votos { margin-top: .5rem; }
 .paredao .votos { background: #77777f; }
 
 /* ===== Muro pintado de show: início e campeã ===== */
@@ -165,6 +168,9 @@ body.muro { background: linear-gradient(#0000 0 calc(100% - 128px), #ffcf00 0 ca
 .vitrine .ficha .nome, .vitrine .ficha .artista { display: none; }
 .vitrine .salvar { font: 700 1rem/1.2 "Barlow Semi Condensed", sans-serif; padding: .5rem .2rem; }
 .muro .creditos { background: #fff; padding: .75rem 1rem; }
+.assina { width: fit-content; margin: 1.4rem 0 0 auto; padding: .7rem 1.1rem .8rem; background: #ffcf00; color: #000; rotate: -1.5deg; line-height: 1.3; }
+.assina b { display: block; font: 400 1.6rem/1.1 "Barrio", Impact, sans-serif; color: #d5202a; }
+.assina a { display: block; width: fit-content; padding: .2rem 0; color: #000; font-weight: 700; }
 .campea { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-top: 1.5rem; }
 .campea h1 { font-size: clamp(3rem, 9vw, 7.5rem); }
 .lambe { background: #fff; padding: 14px 14px 46px; rotate: -3deg; box-shadow: 0 2px 5px #0005; }
