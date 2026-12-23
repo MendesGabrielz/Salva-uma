@@ -1,4 +1,4 @@
-// Lê lista.txt (ano|título|artista|número da faixa no Deezer, opcional) e grava js/musicas.js com a faixa e a capa do Deezer.
+// Lê lista.txt (ano|título|artista|número da faixa no Deezer, opcional|estilo) e grava js/musicas.js com a faixa e a capa do Deezer.
 // Uso: node lista/gerar.js   (o que já está em js/musicas.js com a mesma linha não é buscado de novo)
 const fs = require('fs');
 const ARQ = __dirname + '/../js/musicas.js';
@@ -44,13 +44,13 @@ async function deezer(titulo, artista) {
   // 4 buscas por vez, com pausa: o Deezer aceita 50 pedidos a cada 5 s.
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (prox < linhas.length) {
-      const i = prox++, [ano, t, a, id] = linhas[i];
+      const i = prox++, [ano, t, a, id, e] = linhas[i];
       const velho = antes.find(m => m.ano === +ano && m.t === t && m.a === a && m.dz && (!id || m.dz === +id));
-      if (velho) { saida[i] = { ano: +ano, t, a, capa: velho.capa, dz: velho.dz }; continue; }
+      if (velho) { saida[i] = { ano: +ano, t, a, e, capa: velho.capa, dz: velho.dz }; continue; }
       const d = id ? await pega(`https://api.deezer.com/track/${id}`) : await deezer(t, a);
       if (!d) sem.push(`${ano} ${t} / ${a}`);
       else if (process.argv.includes('-v')) console.log(`${ano} ${t} / ${a}  =>  ${d.title} / ${d.artist.name} / ${d.album.title}`);
-      saida[i] = { ano: +ano, t, a, capa: d ? d.album.cover_big : '', dz: d ? d.id : 0 };
+      saida[i] = { ano: +ano, t, a, e, capa: d ? d.album.cover_big : '', dz: d ? d.id : 0 };
       if (i % 40 === 0) grava();
       await espera(250);
     }

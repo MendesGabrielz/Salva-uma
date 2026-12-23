@@ -1,560 +1,570 @@
-1970|Foi um Rio que passou em Minha Vida|Paulinho da Viola
-1970|Pra frente Brasil|Coral do Joab|523818212
-1970|Jesus Cristo|Roberto Carlos|72319238
-1970|Madalena|Elis Regina
-1970|Azul da Cor do Mar|Tim Maia
-1970|BR-3|Tony Tornado e Trio Ternura
-1970|Eu te amo meu Brasil|Dom e Ravel
-1970|Menina|Paulinho Nogueira
-1970|Universo no teu corpo|Taiguara
-1970|Quero voltar pra bahia|Paulo Diniz
-1971|Detalhes|Roberto Carlos|72317936
-1971|Tarde em Itapoã|Toquinho, Vinicius de Moraes e Marília Medalha|11059031
-1971|Você abusou|Antonio Carlos e Jocafi|666929112
-1971|Ê Baiana|Clara Nunes
-1971|Menina da ladeira|João Só
-1971|Como 2 e 2|Gal Costa|78654802
-1971|Cotidiano|Chico Buarque
-1971|Você|Tim Maia
-1971|Festa para um rei negro|Jair Rodrigues
-1971|O cafona|Marcos Valle
-1972|Ilu Ayê|Clara Nunes
-1972|Fio maravilha|Maria Alcina|347380921
-1972|Como vai você|Roberto Carlos
-1972|Summer Holiday|Terry Winter
-1972|Minha Madrinha, Mangueira Querida|Salgueiro
-1972|Águas de Março|Elis Regina
-1972|Tell me once again|Light Reflections
-1972|Oração a mãe menininha|Maria Bethânia e Gal Costa|75739815
-1972|Das 200 pra lá|Eliana Pittman
-1972|Bloco Na Rua|Sérgio Sampaio
-1973|O vira|Secos & Molhados
-1973|Retalhos de Cetim|Benito Di Paula
-1973|Eu Só Quero Um Xodó|Gilberto Gil|904670012
-1973|Gostava tanto de você|Tim Maia
-1973|Ouro de tolo|Raul Seixas
-1973|Uma vida só (Pare de tomar a pílula)|Odair José
-1973|Esse cara|Maria Bethânia|4681154
-1973|Proposta|Roberto Carlos|72317962
-1973|Estrada da Vida|Milionário & José Rico
-1973|Eu Bebo Sim|Elizeth Cardoso
-1974|Feelings|Morris Albert
-1974|No silêncio da madrugada|Luiz Ayrão
-1974|O portão|Roberto Carlos
-1974|Na Rua Na Chuva Na Fazenda|Hyldon
-1974|Me And You|Dave Maclean
-1974|Gita|Raul Seixas
-1974|Abre Alas|Ivan Lins
-1974|O mundo melhor de Pixinguinha|Jair Rodrigues
-1974|Manhãs de setembro|Vanusa
-1974|Vô bate pa tu|Baiano e Os Novos Caetanos
-1975|Moça|Wando
-1975|Além do horizonte|Roberto Carlos|72319272
-1975|Moro Onde Não Mora Ninguém|Agepê
-1975|Paralelas|Vanusa
-1975|O mestre sala dos Mares|Elis Regina
-1975|Charlie Brown|Benito Di Paula
-1975|Fé Cega, Faca Amolada|Milton Nascimento & Beto Guedes|3332710
-1975|Severina Xique-Xique|Genival Lacerda
-1975|O Mar Serenou|Clara Nunes
-1975|1800 colinas|Beth Carvalho
-1976|Juventude Transviada|Luiz Melodia
-1976|Meu Mundo e Nada Mais|Guilherme Arantes
-1976|À Flor da Terra (O que Será?)|Chico Buarque e Milton Nascimento
-1976|Nuvem passageira|Hermes Aquino
-1976|Sobradinho|Sá E Guarabyra
-1976|Pavão Mysteriozo|Ednardo|13310426
-1976|As Rosas Não Falam|Beth Carvalho
-1976|Não deixe o Samba morrer|Alcione
-1976|Os Seus Botões|Roberto Carlos|103394066
-1976|Como Nossos Pais|Elis Regina
-1977|Amigo|Roberto Carlos|72317970
-1977|Sonhos|Peninha
-1977|Flor de Lis|Djavan
-1977|Menina de Cabelos Longos|Agepê
-1977|Arrombou a festa|Rita Lee
-1977|Romaria|Elis Regina
-1977|Maluco Beleza|Raul Seixas
-1977|Somos Todos Iguais Nesta Noite|Ivan Lins|9438272
-1977|Coleção|Cassiano
-1977|Jura secreta|Simone
-1978|Outra vez|Roberto Carlos
-1978|Sampa|Caetano Veloso
-1978|Dancing Days|As Frenéticas|388719581
-1978|Não existe pecado ao sul do Equador|Ney Matogrosso
-1978|Cálice|Chico Buarque e Milton Nascimento
-1978|Folhetim|Gal Costa
-1978|A Noite Vai Chegar|Lady Zu
-1978|Os amantes|Luiz Ayrão
-1978|Todo menino é um rei|Roberto Ribeiro
-1978|Sandra Rosa Madalena|Sidney Magal
-1979|O Bêbado e a Equilibrista|Elis Regina
-1979|Pai|Fábio Jr.|104138612
-1979|Super Homem|Gilberto Gil|4244899861
-1979|Explode Coração|Maria Bethânia|4680112
-1979|Começar de novo|Simone
-1979|Vou festejar|Beth Carvalho
-1979|Revelação|Fagner
-1979|Lua de São Jorge|Caetano Veloso
-1979|Bye Bye Brasil|Chico Buarque
-1979|Casinha branca|Gilson
-1980|Balancê|Gal Costa
-1980|Momentos|Joanna
-1980|Menino do Rio|Baby Consuelo
-1980|Meu Bem Querer|Djavan
-1980|Alô, Alô, Marciano|Elis Regina
-1980|Admirável Gado Novo|Zé Ramalho
-1980|20 e Poucos Anos|Fábio Jr.
-1980|Foi Deus que fez você|Amelinha
-1980|Mania De Você|Rita Lee
-1980|Coração bobo|Alceu Valença
-1981|Baila Comigo|Rita Lee
-1981|Nos bailes da vida|Milton Nascimento
-1981|Emoções|Roberto Carlos|72319294
-1981|Clarear|Roupa Nova|142751012
-1981|Palco|Gilberto Gil
-1981|Deixa Chover|Guilherme Arantes
-1981|Lua e Estrela|Caetano Veloso
-1981|Paixão|Kleiton e Kledir
-1981|Eternas Ondas|Fagner
-1981|Eu Também Quero Beijar|Pepeu Gomes
-1982|Muito estranho|Dalto
-1982|Banho de Espuma|Rita Lee
-1982|Leão Ferido|Biafra
-1982|Festa do Interior|Gal Costa
-1982|Morena Tropicana|Alceu Valença
-1982|Bate Coração|Elba Ramalho
-1982|O que é, O que é?|Gonzaguinha
-1982|Asa morena|Zizi Possi
-1982|Você Não Soube Me Amar|Blitz
-1982|Samurai|Djavan
-1983|Menina veneno|Ritchie
-1983|Coração de estudante|Milton Nascimento|126774227
-1983|Como uma onda|Lulu Santos
-1983|Brincar de Viver|Maria Bethânia
-1983|Anjo|Roupa Nova
-1983|Me dê motivo|Tim Maia
-1983|Você é linda|Caetano Veloso
-1983|Anunciação|Alceu Valença
-1983|Fio de cabelo|Chitãozinho & Xororó
-1983|A Dois Passos do Paraíso|Blitz
-1984|Sonífera Ilha|Titãs
-1984|Como eu quero|Kid Abelha
-1984|Óculos|Os Paralamas do Sucesso
-1984|Vai Passar|Chico Buarque
-1984|Esquinas|Djavan
-1984|Deixa Eu Te Amar|Agepê
-1984|Fullgás|Marina Lima
-1984|Inútil|Ultraje a Rigor
-1984|Caminhoneiro|Roberto Carlos
-1984|Bete Balanço|Barão Vermelho
-1985|Dona|Roupa Nova|15485834
-1985|Um dia de domingo|Tim Maia|122095102|122095102
-1985|Louras Geladas|RPM
-1985|Vitoriosa|Ivan Lins|137169454
-1985|Exagerado|Cazuza
-1985|Será|Legião Urbana
-1985|Nos Vamos Invadir Sua Praia|Ultraje a Rigor|3926294801
-1985|Escrito nas Estrelas|Tetê Espíndola
-1985|De Volta pro Aconchego|Elba Ramalho
-1985|Tudo pode mudar|Metrô
-1986|Eduardo e Mônica|Legião Urbana
-1986|Quando Gira o Mundo|Fábio Jr.
-1986|Alagados|Os Paralamas do Sucesso|420261202
-1986|Sina|Djavan|74617693
-1986|Aa uu|Titãs
-1986|Só Pro Meu prazer|Heróis da Resistência
-1986|Perigo|Zizi Possi
-1986|Só pra contrariar|Fundo de Quintal
-1986|Joga Fora|Sandra de Sá
-1986|Decadence Avec Elegance|Lobão e Os Ronaldos|61017828
-1987|Que País É Este|Legião Urbana|3529915
-1987|Um certo alguém|Lulu Santos
-1987|O Amor e o Poder|Rosana
-1987|Codinome Beija-Flor|Cazuza
-1987|Kátia Flávia|Fausto Fawcett e os Robôs Efêmeros
-1987|Flores em você|Ira!
-1987|Faraó Divindade Do Egito|Olodum|745174152
-1987|Descendo o Rio Nilo|Capital Inicial
-1987|Amanhã é 23|Kid Abelha|55606961
-1987|Homem Primata|Titãs
-1988|Faz Parte do Meu Show|Cazuza
-1988|Mordida De Amor (Love Bites)|Yahoo|827458072
-1988|Aquarela do Brasil|Gal Costa
-1988|Marvin (Patches)|Titãs|36364131
-1988|Mais uma vez|Placa Luminosa
-1988|Tá combinado|Maria Bethânia
-1988|Odé e Adão|Luiz Caldas
-1988|Intuição|Oswaldo Montenegro
-1988|Manuel|Ed Motta
-1988|Eu preciso dizer que te amo|Marina Lima
-1989|Bem Que Se Quis|Marisa Monte
-1989|Deus Te Proteja De Mim|Wando
-1989|Entre Tapas E Beijos|Leandro & Leonardo
-1989|Adelaide|Inimigos do Rei
-1989|Nuvem de lágrimas|Chitãozinho & Xororó
-1989|Adocica|Beto Barbosa
-1989|Tudo que se quer|Emílio Santiago e Verônica Sabino
-1989|Tieta|Luiz Caldas|144393348
-1989|Pais e Filhos|Legião Urbana
-1989|Bye Bye Tristeza|Sandra de Sá
-1990|Evidências|Chitãozinho & Xororó|1065668472
-1990|Prefixo de Verão|Banda Mel|513131092
-1990|Pense em mim|Leandro e Leonardo
-1990|Lambada|Kaoma
-1990|Aguenta coração|José Augusto
-1990|Naquela Estação|Adriana Calcanhotto
-1990|Luar do sertão|Roberta Miranda
-1990|Quando o sol bater na janela do seu quarto|Legião Urbana
-1990|Beijinho Na Boca|Beto Barbosa
-1990|Era Um Garoto Que Como Eu Amava Os Beatles E Os Rolling Stones|Engenheiros Do Hawaii
-1991|É O Amor|Zezé Di Camargo & Luciano
-1991|Noite Preta|Vange Leonel
-1991|Swing da cor|Daniela Mercury|1458044572
-1991|Beija Eu|Marisa Monte
-1991|W/Brasil (Chama O Síndico)|Jorge Ben Jor
-1991|Suga Suga|João Penca e Seus Miquinhos Amestrados
-1991|Grand' Hotel|Kid Abelha|54333771
-1991|Paz Na Cama|Leandro & Leonardo
-1991|O teatro dos vampiros|Legião Urbana
-1991|Maria Chiquinha|Sandy e Junior
-1992|O Canto da cidade|Daniela Mercury
-1992|Cigana|Raça Negra
-1992|Cabecinha no Ombro|Fagner & Roberta Miranda
-1992|Olha amor|Gian e Giovani
-1992|Brincar De Ser Feliz|Chitãozinho & Xororó
-1992|Temporal de amor|Leandro e Leonardo
-1992|Barracos (Escrombos)|Netinho|4701614
-1992|Com o pé na estrada|Sula Miranda|1263722182
-1992|Está Em Pedaços|Zezé Di Camargo & Luciano
-1992|Ainda Lembro|Marisa Monte
-1993|Que se chama amor|Só Pra Contrariar
-1993|Tô legal|Grupo Raça
-1993|Lôrabúrra|Gabriel o Pensador
-1993|O Mais Belo Dos Belos|Daniela Mercury|13258926
-1993|Faz Mais Uma Vez Comigo|Zezé Di Camargo & Luciano
-1993|Olhos Vermelhos|Negritude Jr.
-1993|Fera Ferida|Maria Bethânia
-1993|Mexe Mexe|Leandro & Leonardo
-1993|Amor Impossível|Raça Negra
-1993|O Cheiro Dela|João Paulo e Daniel
-1994|Eu Só Penso Em Você|Zezé Di Camargo & Luciano
-1994|Cartão postal|Olodum|694700
-1994|Essa tal liberdade|Só Pra Contrariar
-1994|Onde Você Mora?|Cidade Negra|71136025
-1994|Música de Rua|Daniela Mercury
-1994|Solidão que nada|Kid Abelha
-1994|Eu e Ela|Grupo Raça
-1994|Menina|Netinho|4701612
-1994|Conto de Fadas|Negritude Jr
-1994|Esqueça (Forget Him)|Fábio Jr.
-1995|Pelados em Santos|Mamonas Assassinas
-1995|Eu me amarrei|João Paulo e Daniel
-1995|Lá Vem o Negão|Cravo e Canella
-1995|Catedral|Zélia Duncan
-1995|Na Boquinha Da Garrafa|Cia Do Pagode|1880360757
-1995|Xô satanás|Asa de Águia|15021228
-1995|Foi A Primeira Vez|Zezé Di Camargo & Luciano
-1995|Pacato Cidadão|Skank|13269959
-1995|Paparico|Molejo
-1995|Malandragem|Cássia Eller
-1996|Garota Nacional|Skank
-1996|Estou Apaixonado|João Paulo e Daniel
-1996|Sem Medo de Ser Feliz|Zezé di Camargo e Luciano
-1996|Recado à Minha Amada|Katinguelê
-1996|À Primeira Vista|Daniela Mercury
-1996|Eu Juro|Leandro & Leonardo
-1996|É o Tchan|É o Tchan
-1996|Beleza Rara|Banda Eva
-1996|Pinga|Pato Fu
-1996|Tic, Tic, Tac|Carrapicho
-1997|Palpite|Vanessa Rangel
-1997|Depois do Prazer|Só Pra Contrariar
-1997|Ralando o Tchan|É o Tchan
-1997|Toma Juízo|Zezé Di Camargo & Luciano
-1997|Conquista|Claudinho e Buchecha
-1997|Mundo dos Sonhos|Katinguelê
-1997|2345meia78|Gabriel o Pensador
-1997|Milla|Netinho|142343101
-1997|Utopia|Art Popular
-1997|Nobre Vagabundo|Daniela Mercury
-1998|Cada Volta é Um Recomeço|Zezé di Camargo & Luciano
-1998|Liberar Geral|Terra Samba
-1998|Cachimbo da Paz|Gabriel O Pensador
-1998|Mineirinho|Só Pra Contrariar
-1998|É Preciso Saber Viver|Titãs
-1998|Mal Acostumado|Araketu|13246782
-1998|Inaraí|Katinguelê
-1998|Inesquecível|Sandy e Junior
-1998|Vem Meu Amor|Banda Eva
-1998|Quero Te Encontrar|Claudinho e Buchecha
-1999|Sozinho|Caetano Veloso
-1999|Mina de Fé|Os Morenos
-1999|Pra Falar A Verdade|Daniel
-1999|Me apaixonei pela pessoa errada|Exaltasamba
-1999|Só Love|Claudinho e Buchecha
-1999|Dois Corações e Uma História|Zezé Di Camargo & Luciano
-1999|O Vento|Jota Quest
-1999|Não Foi à Toa|Soweto
-1999|Tá Tudo Bem|Ivete Sangalo
-1999|Anna Júlia|Los Hermanos
-2000|Se eu não te amasse tanto assim|Ivete Sangalo
-2000|Amor I Love You|Marisa Monte|953826662
-2000|Devolva-me|Adriana Calcanhotto
-2000|Xibom bombom|As Meninas
-2000|Tô Te Filmando (Sorria)|Os travessos
-2000|Minha Razão de Viver|Araketu|13263993
-2000|A dor desse amor|KLB
-2000|Papo de Jacaré|P.O Box|1721811467
-2000|Você Virou Saudade|Só Pra Contrariar
-2000|Me Lambe|Raimundos
-2001|Quem De Nós Dois|Ana Carolina
-2001|Malandragem|Cássia Eller
-2001|Acima do sol|Skank|14926079
-2001|Por te amar assim|Marlon e Maicon
-2001|Vou Te Procurar|Os Travessos
-2001|Minha Timidez|KLB
-2001|Faça O Que Eu Digo!|Exaltasamba
-2001|Dormi na Praça|Bruno & Marrone
-2001|O amor faz|Sandy e Junior
-2001|Xote dos Milagres|Falamansa
-2002|Toque de Mágica|Pedro & Thiago
-2002|Festa|Ivete Sangalo
-2002|Epitáfio|Titãs
-2002|Carla|LS Jack
-2002|Ragatanga|Rouge
-2002|Que Nem Maré|Jorge Vercilo
-2002|Baba|Kelly Key
-2002|A Ferro E Fogo|Zezé Di Camargo & Luciano
-2002|Quando você passa|Sandy e Junior
-2002|Coração Radiante|Grupo Revelação
-2003|Velha Infância|Tribalistas
-2003|Tô Nem Aí|Luka
-2003|Mais Uma Vez|Renato Russo
-2003|Dois Rios|Skank
-2003|Amor Maior|Jota Quest|16186240
-2003|Ligação Urbana|Bruno & Marrone
-2003|Pra Mudar Minha Vida|Zezé Di Camargo & Luciano
-2003|Monalisa|Jorge Vercilo
-2003|Brilha La Luna|Rouge
-2003|Sorte Grande|Ivete Sangalo
-2004|Nosso Amor É Ouro|Zezé Di Camargo & Luciano
-2004|Vou Deixar|Skank
-2004|Equalize|Pitty
-2004|Flor do Reggae|Ivete Sangalo
-2004|Enquanto houver sol|Titãs
-2004|Você pra Sempre|Sandy & Junior
-2004|Musa do verão|Felipe Dylon
-2004|Você me vira a cabeça|Alcione
-2004|Encostar Na Tua|Ana Carolina
-2004|Do Seu Lado|Jota Quest
-2005|Fui Eu|Zezé Di Camargo & Luciano
-2005|Quer Casar Comigo|Bruno & Marrone
-2005|Vamos fugir|Skank
-2005|Você sempre será|Marjorie Estiano
-2005|Um Minuto Para o Fim do Mundo|CPM 22
-2005|Cadê Meu Amor|Zeca Pagodinho|4703334
-2005|Festa no Apê|Latino
-2005|Sangue Bom|Marcelo D2|2904315531
-2005|Na Frente do Reto|O Rappa
-2005|Meu Ébano|Alcione
-2006|O Sol|Jota Quest
-2006|É Isso Aí|Ana Carolina, Seu Jorge
-2006|Me Namora|Edu Ribeiro
-2006|Ai, Ai, Ai|Vanessa Da Mata
-2006|Se Ela Dança Eu Danço|MC Leozinho|3420320901
-2006|Não Resisto a Nós Dois|Wanessa Camargo
-2006|Quando A Chuva Passar|Ivete Sangalo
-2006|Memórias|Pitty
-2006|Desenho de Deus|Armandinho
-2006|Arrasta uma cadeira|Chitãozinho & Xororó e Roberto Carlos
-2007|Razões e emoções|NX Zero
-2007|Natiruts Reggae Power|Natiruts
-2007|Eu Sei|Papas da Língua
-2007|Deixo|Ivete Sangalo
-2007|Depois do Amor|Belo (part. Perlla)|13350344
-2007|Se Quiser|Tania Mara
-2007|Pra Não Morrer de Amor|Bruno & Marrone
-2007|Leilão|Cesar Menotti e Fabiano
-2007|Aqui|Capital Inicial
-2007|Pontes Indestrutíveis|Charlie Brown Jr
-2008|Boa Sorte / Good Luck|Vanessa Da Mata
-2008|Mina Do Condomínio|Seu Jorge
-2008|Tem Que Ser Você|Victor & Leo
-2008|1 Minuto|D’Black|3578231
-2008|Exttravasa|Claudia Leitte|64107756
-2008|Cedo ou tarde|NX Zero
-2008|Coração Bandido|Leonardo
-2008|Coisas que eu sei|Danni Carlos
-2008|Chega|Zezé Di Camargo e Luciano
-2008|Ciumenta|Cesar Menotti e Fabiano
-2009|Chora Me Liga|João Bosco e Vinícius|3567685
-2009|Versos simples|Chimarruts
-2009|Borboletas|Victor & Leo
-2009|Agenda|Belo e Ornella
-2009|Não tente me impedir|Bruno e Marrone|6087111
-2009|Sutilmente|Skank e Nando Reis
-2009|Me encontra|Charlie Brown Jr
-2009|Cadê Dalila|Ivete Sangalo|572234822
-2009|Me Adora|Pitty
-2009|Paga Pau|Fernando & Sorocaba
-2010|Fugidinha|Michel Teló
-2010|Amo Noite e Dia|Jorge & Mateus
-2010|Adrenalina|Luan Santana
-2010|Tapa na Cara|Zezé Di Camargo & Luciano
-2010|Tá vendo aquela Lua|Exaltasamba
-2010|Só Rezo|NX Zero
-2010|Madri|Fernando & Sorocaba
-2010|As Máscaras|Claudia Leitte
-2010|Estrela cadente|Victor e Leo
-2010|Só os loucos sabem|Charlie Brown Jr
-2011|Pra você|Paula Fernandes
-2011|Amar não é Pecado|Luan Santana
-2011|Mentes tão bem|Zezé Di Camargo & Luciano
-2011|Ai Se Eu Te Pego (Assim você me mata)|Michel Teló
-2011|Água de Oceano|Victor & Leo
-2011|Balada (Tchê Tchê Rere)|Gusttavo Lima
-2011|Acelera Aê|Ivete Sangalo|7087499
-2011|Abelha|João Bosco e Vinícius Part. Jorge e Mateus
-2011|A Gente Faz a Festa|Exaltasamba
-2011|Juras de Amor|Bruno & Marrone
-2012|Humilde Residência|Michel Teló
-2012|Assim Você Mata o Papai|Sorriso Maroto
-2012|Camaro amarelo|Munhoz e Mariano
-2012|Já Não Sei Mais Nada (Yo No Se Mañana)|Bruno & Marrone
-2012|Te Vivo|Luan Santana
-2012|Lê Lê Lê|João Neto e Frederico|16619093
-2012|É Tenso|Fernando & Sorocaba
-2012|Eu Sem Você|Paula Fernandes
-2012|Vem Ni Mim Dodge Ram|Israel Novaes part Gusttavo Lima|711682672
-2012|Não Me Perdoei|Victor & Leo|63249878
-2013|Vidro Fumê|Bruno & Marrone|56892231
-2013|Te esperando|Luan Santana Part. Giovanna Lancellotti
-2013|Vagalumes|Pollo (part. Ivo Mozart)|2220240687
-2013|Show das Poderosas|Anitta
-2013|Amor de Chocolate|Naldo Benny
-2013|Jeito Carinhoso|Jads & Jadson
-2013|Piradinha|Gabriel Valim
-2013|Um Ser Amor|Paula Fernandes
-2013|Esse cara sou eu|Roberto Carlos
-2013|Desencana|Thiaguinho|79185145
-2014|Domingo de manhã|Marcos & Belutti
-2014|Cê Topa|Luan Santana
-2014|Os 10 Mandamentos do Amor|Eduardo Costa
-2014|Mozão|Lucas Lucco
-2014|Guerra Fria|Sorriso Maroto
-2014|Maus Bocados|Cristiano Araújo
-2014|Caraca Muleke|Thiaguinho
-2014|Zen|Anitta
-2014|Fui Fiel|Gusttavo Lima
-2014|Sorte É Ter Você (Carolinas)|João Bosco e Vinicius
-2015|Escreve aí|Luan Santana
-2015|Suíte 14|Henrique & Diego ft. Mc Guimê
-2015|Mudando de Assunto|Henrique e Juliano
-2015|Aquele 1%|Marcos & Belutti part. Wesley Safadão
-2015|Vai Vendo|Lucas Lucco|113948690
-2015|Os Anjos Cantam|Jorge & Mateus
-2015|Que Sorte A Nossa|Matheus & Kauan
-2015|Bang|Anitta
-2015|Hoje|Ludmilla
-2015|Camarote|Wesley Safadão
-2016|Seu Polícia|Zé Neto e Cristiano
-2016|Infiel|Marília Mendonça
-2016|Medo Bobo|Maiara & Maraisa
-2016|Sosseguei|Jorge & Mateus
-2016|50 Reais|Naiara Azevedo Ft. Maiara e Maraisa
-2016|Como É Que A Gente Fica|Henrique e Juliano
-2016|Quando O Mel É Bom|Simone & Simaria
-2016|Baile de Favela|MC João
-2016|Malandramente|Dennis, MCs Nandinho e Nego Bam
-2016|Tá Tranquilo, Tá Favorável|MC Bin Laden|117271038
-2017|Acordando o Prédio|Luan Santana
-2017|Vidinha de balada|Henrique e Juliano
-2017|Cadeira de aço|Zé Neto e Cristiano
-2017|Sorte Que Cê Beija Bem|Maiara e Maraisa
-2017|Amante Não Tem Lar|Marília Mendonça
-2017|Loka|Simone & Simaria ft Anitta
-2017|Ar Condicionado no 15|Wesley Safadão
-2017|Bum Bum Tam Tam|MC Fioti|142124209
-2017|K.O.|Pabllo Vittar
-2017|Olha a Explosão|MC Kevinho
-2018|Apelido Carinhoso|Gusttavo Lima
-2018|Largado às Traças|Zé Neto e Cristiano
-2018|Ausência|Marília Mendonça
-2018|Mais amor e menos drama|Henrique e Juliano
-2018|Propaganda|Jorge e Mateus|463340522
-2018|Quem Ensinou Fui Eu|Maiara e Maraisa
-2018|Dona Maria|Thiago Brava ft. Jorge
-2018|Que Tiro Foi Esse|Jojo Todynho
-2018|Vai Malandra|Anitta, MC Zaac, Maejor
-2018|Amar, Amei|MC Don Juan
-2019|Cem Mil|Gusttavo Lima
-2019|Quando a bad bater|Luan Santana
-2019|Estado decadente|Zé Neto e Cristiano
-2019|Cidade vizinha|Henrique e Juliano
-2019|Todo mundo vai sofrer|Marília Mendonça
-2019|Não abro mão|Maiara e Maraisa
-2019|Atrasadinha|Felipe Araújo & Ferrugem
-2019|Jenifer|Gabriel Diniz
-2019|Onda Diferente|Anitta, Ludmilla, Snoop Dogg
-2019|Evoluiu|Kevin O Chris
-2020|Com ou sem mim|Gustavo Mioto
-2020|A gente fez amor|Gusttavo Lima
-2020|Liberdade provisória|Henrique e Juliano
-2020|Graveto|Marília Mendonça
-2020|Aí eu bebo|Maiara e Maraisa
-2020|Na cama que eu paguei|Wesley Safadão ft Zé Neto e Cristiano
-2020|Viva voz|Lauana Prado
-2020|Recairei|Os Barões da Pisadinha
-2020|Oh Juliana|MC Niack
-2020|Tudo OK|Thiaguinho MT, Mila, JS o Mão de Ouro
-2021|Facas|Diego e Victor Hugo ft Bruno e Marrone|1100416582
-2021|Ficha limpa|Gusttavo Lima
-2021|Morena|Luan Santana
-2021|Batom de cereja|Israel e Rodolffo
-2021|Sigilo|Guilherme e Benuto
-2021|Arranhão|Henrique e Juliano
-2021|Rita|Tierry
-2021|Meu Pedaço de Pecado|João Gomes
-2021|Baby Me Atende|Matheus Fernandes, Dilsinho
-2021|Bipolar|MC Davi, MC Pedrinho, MC Don Juan
-2022|Bloqueado|Gusttavo Lima
-2022|Abalo emocional|Luan Santana
-2022|A maior saudade|Henrique e Juliano
-2022|Ela e Ela|Zé Neto e Cristiano
-2022|Vai lá em casa hoje|George Henrique e Rodrigo, Marilia Mendonça
-2022|Esqueça-me se for capaz|Marília Mendonça, Maiara e Maraísa
-2022|Nem namorado, nem ficante|Israel e Rodolffo, Maiara e Maraisa
-2022|Envolver|Anitta
-2022|Dançarina|Pedro Sampaio, MC Pedrinho
-2022|Acorda Pedrinho|Jovem Dionisio
-2023|Desejo Imortal|Gusttavo Lima
-2023|Erro gostoso|Simone Mendes
-2023|Leão|Marília Mendonça
-2023|Traumatizei|Henrique e Juliano
-2023|Manda um oi|Guilherme e Benuto, Simone Mendes|2260528787
-2023|Eu gosto assim|Gustavo Mioto, Mari Fernandez
-2023|Nosso quadro|Ana Castela
-2023|Zona de Perigo|Léo Santana
-2023|Chico|Luísa Sonza
-2023|Novidade na Área|MC Livinho
-2024|Dois tristes|Simone Mendes
-2024|Bem mais que eu|Diego e Victor Hugo
-2024|Daqui pra Sempre|Manu Bahtidão, Simone Mendes|2451113965
-2024|Vazou na braquiara|Hugo e Guilherme
-2024|Aproveita|Clayton e Romário
-2024|Mulher segura|Luan Santana
-2024|Anestesiado|Murilo Huff
-2024|Macetando|Ivete Sangalo, Ludmilla
-2024|MTG Quem Não Quer Sou Eu|DJ Topo, Seu Jorge
-2024|Let's Go 4|MC IG, DJ GBR|2448820055
-2025|Tubarões|Diego & Victor Hugo|3648749602
-2025|Opa Cadê Eu|Clayton & Romário
-2025|Me Ama ou Me Larga|Simone Mendes
-2025|Olha Onde Eu Tô|Ana Castela
-2025|Retrovisor|Gusttavo Lima
-2025|P do Pecado|Grupo Menos É Mais, Simone Mendes
-2025|Resumindo|Zé Neto & Cristiano
-2025|Descer pra BC|Brenno & Matheus
-2025|Resenha do Arrocha|J. Eskine|3105164311
-2025|Fui Mlk|Nilo, MC Paiva
+1970|Foi um Rio que passou em Minha Vida|Paulinho da Viola||pagode
+1970|Pra frente Brasil|Coral do Joab|523818212|mpb
+1970|Jesus Cristo|Roberto Carlos|72319238|romantica
+1970|Madalena|Elis Regina||mpb
+1970|Azul da Cor do Mar|Tim Maia||soul
+1970|BR-3|Tony Tornado e Trio Ternura||soul
+1970|Eu te amo meu Brasil|Dom e Ravel||mpb
+1970|Menina|Paulinho Nogueira||mpb
+1970|Universo no teu corpo|Taiguara||mpb
+1970|Quero voltar pra bahia|Paulo Diniz||mpb
+1971|Detalhes|Roberto Carlos|72317936|romantica
+1971|Tarde em Itapoã|Toquinho, Vinicius de Moraes e Marília Medalha|11059031|mpb
+1971|Você abusou|Antonio Carlos e Jocafi|666929112|pagode
+1971|Ê Baiana|Clara Nunes||pagode
+1971|Menina da ladeira|João Só||mpb
+1971|Como 2 e 2|Gal Costa|78654802|mpb
+1971|Cotidiano|Chico Buarque||mpb
+1971|Você|Tim Maia||soul
+1971|Festa para um rei negro|Jair Rodrigues||pagode
+1971|O cafona|Marcos Valle||mpb
+1972|Ilu Ayê|Clara Nunes||pagode
+1972|Fio maravilha|Maria Alcina|347380921|mpb
+1972|Como vai você|Roberto Carlos||romantica
+1972|Summer Holiday|Terry Winter||pop
+1972|Minha Madrinha, Mangueira Querida|Salgueiro||pagode
+1972|Águas de Março|Elis Regina||mpb
+1972|Tell me once again|Light Reflections||pop
+1972|Oração a mãe menininha|Maria Bethânia e Gal Costa|75739815|mpb
+1972|Das 200 pra lá|Eliana Pittman||pagode
+1972|Bloco Na Rua|Sérgio Sampaio||mpb
+1973|O vira|Secos & Molhados||rock
+1973|Retalhos de Cetim|Benito Di Paula||pagode
+1973|Eu Só Quero Um Xodó|Gilberto Gil|904670012|forro
+1973|Gostava tanto de você|Tim Maia||soul
+1973|Ouro de tolo|Raul Seixas||rock
+1973|Uma vida só (Pare de tomar a pílula)|Odair José||romantica
+1973|Esse cara|Maria Bethânia|4681154|mpb
+1973|Proposta|Roberto Carlos|72317962|romantica
+1973|Estrada da Vida|Milionário & José Rico||sertanejo
+1973|Eu Bebo Sim|Elizeth Cardoso||pagode
+1974|Feelings|Morris Albert||pop
+1974|No silêncio da madrugada|Luiz Ayrão||pagode
+1974|O portão|Roberto Carlos||romantica
+1974|Na Rua Na Chuva Na Fazenda|Hyldon||soul
+1974|Me And You|Dave Maclean||pop
+1974|Gita|Raul Seixas||rock
+1974|Abre Alas|Ivan Lins||mpb
+1974|O mundo melhor de Pixinguinha|Jair Rodrigues||pagode
+1974|Manhãs de setembro|Vanusa||romantica
+1974|Vô bate pa tu|Baiano e Os Novos Caetanos||mpb
+1975|Moça|Wando||romantica
+1975|Além do horizonte|Roberto Carlos|72319272|romantica
+1975|Moro Onde Não Mora Ninguém|Agepê||pagode
+1975|Paralelas|Vanusa||mpb
+1975|O mestre sala dos Mares|Elis Regina||mpb
+1975|Charlie Brown|Benito Di Paula||pagode
+1975|Fé Cega, Faca Amolada|Milton Nascimento & Beto Guedes|3332710|mpb
+1975|Severina Xique-Xique|Genival Lacerda||forro
+1975|O Mar Serenou|Clara Nunes||pagode
+1975|1800 colinas|Beth Carvalho||pagode
+1976|Juventude Transviada|Luiz Melodia||mpb
+1976|Meu Mundo e Nada Mais|Guilherme Arantes||mpb
+1976|À Flor da Terra (O que Será?)|Chico Buarque e Milton Nascimento||mpb
+1976|Nuvem passageira|Hermes Aquino||mpb
+1976|Sobradinho|Sá E Guarabyra||mpb
+1976|Pavão Mysteriozo|Ednardo|13310426|mpb
+1976|As Rosas Não Falam|Beth Carvalho||pagode
+1976|Não deixe o Samba morrer|Alcione||pagode
+1976|Os Seus Botões|Roberto Carlos|103394066|romantica
+1976|Como Nossos Pais|Elis Regina||mpb
+1977|Amigo|Roberto Carlos|72317970|romantica
+1977|Sonhos|Peninha||romantica
+1977|Flor de Lis|Djavan||mpb
+1977|Menina de Cabelos Longos|Agepê||pagode
+1977|Arrombou a festa|Rita Lee||rock
+1977|Romaria|Elis Regina||mpb
+1977|Maluco Beleza|Raul Seixas||rock
+1977|Somos Todos Iguais Nesta Noite|Ivan Lins|9438272|mpb
+1977|Coleção|Cassiano||soul
+1977|Jura secreta|Simone||mpb
+1978|Outra vez|Roberto Carlos||romantica
+1978|Sampa|Caetano Veloso||mpb
+1978|Dancing Days|As Frenéticas|388719581|soul
+1978|Não existe pecado ao sul do Equador|Ney Matogrosso||mpb
+1978|Cálice|Chico Buarque e Milton Nascimento||mpb
+1978|Folhetim|Gal Costa||mpb
+1978|A Noite Vai Chegar|Lady Zu||soul
+1978|Os amantes|Luiz Ayrão||pagode
+1978|Todo menino é um rei|Roberto Ribeiro||pagode
+1978|Sandra Rosa Madalena|Sidney Magal||romantica
+1979|O Bêbado e a Equilibrista|Elis Regina||mpb
+1979|Pai|Fábio Jr.|104138612|romantica
+1979|Super Homem|Gilberto Gil|4244899861|mpb
+1979|Explode Coração|Maria Bethânia|4680112|mpb
+1979|Começar de novo|Simone||mpb
+1979|Vou festejar|Beth Carvalho||pagode
+1979|Revelação|Fagner||mpb
+1979|Lua de São Jorge|Caetano Veloso||mpb
+1979|Bye Bye Brasil|Chico Buarque||mpb
+1979|Casinha branca|Gilson||romantica
+1980|Balancê|Gal Costa||mpb
+1980|Momentos|Joanna||romantica
+1980|Menino do Rio|Baby Consuelo||mpb
+1980|Meu Bem Querer|Djavan||mpb
+1980|Alô, Alô, Marciano|Elis Regina||mpb
+1980|Admirável Gado Novo|Zé Ramalho||mpb
+1980|20 e Poucos Anos|Fábio Jr.||romantica
+1980|Foi Deus que fez você|Amelinha||mpb
+1980|Mania De Você|Rita Lee||rock
+1980|Coração bobo|Alceu Valença||mpb
+1981|Baila Comigo|Rita Lee||rock
+1981|Nos bailes da vida|Milton Nascimento||mpb
+1981|Emoções|Roberto Carlos|72319294|romantica
+1981|Clarear|Roupa Nova|142751012|pop
+1981|Palco|Gilberto Gil||mpb
+1981|Deixa Chover|Guilherme Arantes||pop
+1981|Lua e Estrela|Caetano Veloso||mpb
+1981|Paixão|Kleiton e Kledir||mpb
+1981|Eternas Ondas|Fagner||mpb
+1981|Eu Também Quero Beijar|Pepeu Gomes||pop
+1982|Muito estranho|Dalto||pop
+1982|Banho de Espuma|Rita Lee||rock
+1982|Leão Ferido|Biafra||romantica
+1982|Festa do Interior|Gal Costa||mpb
+1982|Morena Tropicana|Alceu Valença||mpb
+1982|Bate Coração|Elba Ramalho||forro
+1982|O que é, O que é?|Gonzaguinha||pagode
+1982|Asa morena|Zizi Possi||mpb
+1982|Você Não Soube Me Amar|Blitz||rock
+1982|Samurai|Djavan||mpb
+1983|Menina veneno|Ritchie||pop
+1983|Coração de estudante|Milton Nascimento|126774227|mpb
+1983|Como uma onda|Lulu Santos||pop
+1983|Brincar de Viver|Maria Bethânia||mpb
+1983|Anjo|Roupa Nova||pop
+1983|Me dê motivo|Tim Maia||soul
+1983|Você é linda|Caetano Veloso||mpb
+1983|Anunciação|Alceu Valença||mpb
+1983|Fio de cabelo|Chitãozinho & Xororó||sertanejo
+1983|A Dois Passos do Paraíso|Blitz||rock
+1984|Sonífera Ilha|Titãs||rock
+1984|Como eu quero|Kid Abelha||rock
+1984|Óculos|Os Paralamas do Sucesso||rock
+1984|Vai Passar|Chico Buarque||pagode
+1984|Esquinas|Djavan||mpb
+1984|Deixa Eu Te Amar|Agepê||pagode
+1984|Fullgás|Marina Lima||pop
+1984|Inútil|Ultraje a Rigor||rock
+1984|Caminhoneiro|Roberto Carlos||romantica
+1984|Bete Balanço|Barão Vermelho||rock
+1985|Dona|Roupa Nova|15485834|pop
+1985|Um dia de domingo|Tim Maia|122095102|soul
+1985|Louras Geladas|RPM||rock
+1985|Vitoriosa|Ivan Lins|137169454|mpb
+1985|Exagerado|Cazuza||rock
+1985|Será|Legião Urbana||rock
+1985|Nos Vamos Invadir Sua Praia|Ultraje a Rigor|3926294801|rock
+1985|Escrito nas Estrelas|Tetê Espíndola||mpb
+1985|De Volta pro Aconchego|Elba Ramalho||forro
+1985|Tudo pode mudar|Metrô||pop
+1986|Eduardo e Mônica|Legião Urbana||rock
+1986|Quando Gira o Mundo|Fábio Jr.||romantica
+1986|Alagados|Os Paralamas do Sucesso|420261202|rock
+1986|Sina|Djavan|74617693|mpb
+1986|Aa uu|Titãs||rock
+1986|Só Pro Meu prazer|Heróis da Resistência||rock
+1986|Perigo|Zizi Possi||pop
+1986|Só pra contrariar|Fundo de Quintal||pagode
+1986|Joga Fora|Sandra de Sá||soul
+1986|Decadence Avec Elegance|Lobão e Os Ronaldos|61017828|rock
+1987|Que País É Este|Legião Urbana|3529915|rock
+1987|Um certo alguém|Lulu Santos||pop
+1987|O Amor e o Poder|Rosana||romantica
+1987|Codinome Beija-Flor|Cazuza||rock
+1987|Kátia Flávia|Fausto Fawcett e os Robôs Efêmeros||rock
+1987|Flores em você|Ira!||rock
+1987|Faraó Divindade Do Egito|Olodum|745174152|axe
+1987|Descendo o Rio Nilo|Capital Inicial||rock
+1987|Amanhã é 23|Kid Abelha|55606961|rock
+1987|Homem Primata|Titãs||rock
+1988|Faz Parte do Meu Show|Cazuza||rock
+1988|Mordida De Amor (Love Bites)|Yahoo|827458072|rock
+1988|Aquarela do Brasil|Gal Costa||mpb
+1988|Marvin (Patches)|Titãs|36364131|rock
+1988|Mais uma vez|Placa Luminosa||pop
+1988|Tá combinado|Maria Bethânia||mpb
+1988|Odé e Adão|Luiz Caldas||axe
+1988|Intuição|Oswaldo Montenegro||mpb
+1988|Manuel|Ed Motta||soul
+1988|Eu preciso dizer que te amo|Marina Lima||pop
+1989|Bem Que Se Quis|Marisa Monte||mpb
+1989|Deus Te Proteja De Mim|Wando||romantica
+1989|Entre Tapas E Beijos|Leandro & Leonardo||sertanejo
+1989|Adelaide|Inimigos do Rei||rock
+1989|Nuvem de lágrimas|Chitãozinho & Xororó||sertanejo
+1989|Adocica|Beto Barbosa||lambada
+1989|Tudo que se quer|Emílio Santiago e Verônica Sabino||romantica
+1989|Tieta|Luiz Caldas|144393348|axe
+1989|Pais e Filhos|Legião Urbana||rock
+1989|Bye Bye Tristeza|Sandra de Sá||soul
+1990|Evidências|Chitãozinho & Xororó|1065668472|sertanejo
+1990|Prefixo de Verão|Banda Mel|513131092|axe
+1990|Pense em mim|Leandro e Leonardo||sertanejo
+1990|Lambada|Kaoma||lambada
+1990|Aguenta coração|José Augusto||romantica
+1990|Naquela Estação|Adriana Calcanhotto||mpb
+1990|Luar do sertão|Roberta Miranda||sertanejo
+1990|Quando o sol bater na janela do seu quarto|Legião Urbana||rock
+1990|Beijinho Na Boca|Beto Barbosa||lambada
+1990|Era Um Garoto Que Como Eu Amava Os Beatles E Os Rolling Stones|Engenheiros Do Hawaii||rock
+1991|É O Amor|Zezé Di Camargo & Luciano||sertanejo
+1991|Noite Preta|Vange Leonel||pop
+1991|Swing da cor|Daniela Mercury|1458044572|axe
+1991|Beija Eu|Marisa Monte||mpb
+1991|W/Brasil (Chama O Síndico)|Jorge Ben Jor||soul
+1991|Suga Suga|João Penca e Seus Miquinhos Amestrados||rock
+1991|Grand' Hotel|Kid Abelha|54333771|rock
+1991|Paz Na Cama|Leandro & Leonardo||sertanejo
+1991|O teatro dos vampiros|Legião Urbana||rock
+1991|Maria Chiquinha|Sandy e Junior||sertanejo
+1992|O Canto da cidade|Daniela Mercury||axe
+1992|Cigana|Raça Negra||pagode
+1992|Cabecinha no Ombro|Fagner & Roberta Miranda||sertanejo
+1992|Olha amor|Gian e Giovani||sertanejo
+1992|Brincar De Ser Feliz|Chitãozinho & Xororó||sertanejo
+1992|Temporal de amor|Leandro e Leonardo||sertanejo
+1992|Barracos (Escrombos)|Netinho|4701614|axe
+1992|Com o pé na estrada|Sula Miranda|1263722182|sertanejo
+1992|Está Em Pedaços|Zezé Di Camargo & Luciano||sertanejo
+1992|Ainda Lembro|Marisa Monte||mpb
+1993|Que se chama amor|Só Pra Contrariar||pagode
+1993|Tô legal|Grupo Raça||pagode
+1993|Lôrabúrra|Gabriel o Pensador||rap
+1993|O Mais Belo Dos Belos|Daniela Mercury|13258926|axe
+1993|Faz Mais Uma Vez Comigo|Zezé Di Camargo & Luciano||sertanejo
+1993|Olhos Vermelhos|Negritude Jr.||pagode
+1993|Fera Ferida|Maria Bethânia||mpb
+1993|Mexe Mexe|Leandro & Leonardo||sertanejo
+1993|Amor Impossível|Raça Negra||pagode
+1993|O Cheiro Dela|João Paulo e Daniel||sertanejo
+1994|Eu Só Penso Em Você|Zezé Di Camargo & Luciano||sertanejo
+1994|Cartão postal|Olodum|694700|axe
+1994|Essa tal liberdade|Só Pra Contrariar||pagode
+1994|Onde Você Mora?|Cidade Negra|71136025|reggae
+1994|Música de Rua|Daniela Mercury||axe
+1994|Solidão que nada|Kid Abelha||rock
+1994|Eu e Ela|Grupo Raça||pagode
+1994|Menina|Netinho|4701612|axe
+1994|Conto de Fadas|Negritude Jr||pagode
+1994|Esqueça (Forget Him)|Fábio Jr.||romantica
+1995|Pelados em Santos|Mamonas Assassinas||rock
+1995|Eu me amarrei|João Paulo e Daniel||sertanejo
+1995|Lá Vem o Negão|Cravo e Canella||pagode
+1995|Catedral|Zélia Duncan||mpb
+1995|Na Boquinha Da Garrafa|Cia Do Pagode|1880360757|axe
+1995|Xô satanás|Asa de Águia|15021228|axe
+1995|Foi A Primeira Vez|Zezé Di Camargo & Luciano||sertanejo
+1995|Pacato Cidadão|Skank|13269959|rock
+1995|Paparico|Molejo||pagode
+1995|Malandragem|Cássia Eller||rock
+1996|Garota Nacional|Skank||rock
+1996|Estou Apaixonado|João Paulo e Daniel||sertanejo
+1996|Sem Medo de Ser Feliz|Zezé di Camargo e Luciano||sertanejo
+1996|Recado à Minha Amada|Katinguelê||pagode
+1996|À Primeira Vista|Daniela Mercury||axe
+1996|Eu Juro|Leandro & Leonardo||sertanejo
+1996|É o Tchan|É o Tchan||axe
+1996|Beleza Rara|Banda Eva||axe
+1996|Pinga|Pato Fu||rock
+1996|Tic, Tic, Tac|Carrapicho||axe
+1997|Palpite|Vanessa Rangel||pop
+1997|Depois do Prazer|Só Pra Contrariar||pagode
+1997|Ralando o Tchan|É o Tchan||axe
+1997|Toma Juízo|Zezé Di Camargo & Luciano||sertanejo
+1997|Conquista|Claudinho e Buchecha||funk
+1997|Mundo dos Sonhos|Katinguelê||pagode
+1997|2345meia78|Gabriel o Pensador||rap
+1997|Milla|Netinho|142343101|axe
+1997|Utopia|Art Popular||pagode
+1997|Nobre Vagabundo|Daniela Mercury||axe
+1998|Cada Volta é Um Recomeço|Zezé di Camargo & Luciano||sertanejo
+1998|Liberar Geral|Terra Samba||axe
+1998|Cachimbo da Paz|Gabriel O Pensador||rap
+1998|Mineirinho|Só Pra Contrariar||pagode
+1998|É Preciso Saber Viver|Titãs||rock
+1998|Mal Acostumado|Araketu|13246782|axe
+1998|Inaraí|Katinguelê||pagode
+1998|Inesquecível|Sandy e Junior||pop
+1998|Vem Meu Amor|Banda Eva||axe
+1998|Quero Te Encontrar|Claudinho e Buchecha||funk
+1999|Sozinho|Caetano Veloso||mpb
+1999|Mina de Fé|Os Morenos||pagode
+1999|Pra Falar A Verdade|Daniel||sertanejo
+1999|Me apaixonei pela pessoa errada|Exaltasamba||pagode
+1999|Só Love|Claudinho e Buchecha||funk
+1999|Dois Corações e Uma História|Zezé Di Camargo & Luciano||sertanejo
+1999|O Vento|Jota Quest||rock
+1999|Não Foi à Toa|Soweto||pagode
+1999|Tá Tudo Bem|Ivete Sangalo||axe
+1999|Anna Júlia|Los Hermanos||rock
+2000|Se eu não te amasse tanto assim|Ivete Sangalo||pop
+2000|Amor I Love You|Marisa Monte|953826662|mpb
+2000|Devolva-me|Adriana Calcanhotto||mpb
+2000|Xibom bombom|As Meninas||axe
+2000|Tô Te Filmando (Sorria)|Os travessos||pagode
+2000|Minha Razão de Viver|Araketu|13263993|axe
+2000|A dor desse amor|KLB||pop
+2000|Papo de Jacaré|P.O Box|1721811467|pop
+2000|Você Virou Saudade|Só Pra Contrariar||pagode
+2000|Me Lambe|Raimundos||rock
+2001|Quem De Nós Dois|Ana Carolina||mpb
+2001|Malandragem|Cássia Eller||rock
+2001|Acima do sol|Skank|14926079|rock
+2001|Por te amar assim|Marlon e Maicon||sertanejo
+2001|Vou Te Procurar|Os Travessos||pagode
+2001|Minha Timidez|KLB||pop
+2001|Faça O Que Eu Digo!|Exaltasamba||pagode
+2001|Dormi na Praça|Bruno & Marrone||sertanejo
+2001|O amor faz|Sandy e Junior||pop
+2001|Xote dos Milagres|Falamansa||forro
+2002|Toque de Mágica|Pedro & Thiago||sertanejo
+2002|Festa|Ivete Sangalo||axe
+2002|Epitáfio|Titãs||rock
+2002|Carla|LS Jack||rock
+2002|Ragatanga|Rouge||pop
+2002|Que Nem Maré|Jorge Vercilo||mpb
+2002|Baba|Kelly Key||pop
+2002|A Ferro E Fogo|Zezé Di Camargo & Luciano||sertanejo
+2002|Quando você passa|Sandy e Junior||pop
+2002|Coração Radiante|Grupo Revelação||pagode
+2003|Velha Infância|Tribalistas||mpb
+2003|Tô Nem Aí|Luka||pop
+2003|Mais Uma Vez|Renato Russo||rock
+2003|Dois Rios|Skank||rock
+2003|Amor Maior|Jota Quest|16186240|rock
+2003|Ligação Urbana|Bruno & Marrone||sertanejo
+2003|Pra Mudar Minha Vida|Zezé Di Camargo & Luciano||sertanejo
+2003|Monalisa|Jorge Vercilo||mpb
+2003|Brilha La Luna|Rouge||pop
+2003|Sorte Grande|Ivete Sangalo||axe
+2004|Nosso Amor É Ouro|Zezé Di Camargo & Luciano||sertanejo
+2004|Vou Deixar|Skank||rock
+2004|Equalize|Pitty||rock
+2004|Flor do Reggae|Ivete Sangalo||axe
+2004|Enquanto houver sol|Titãs||rock
+2004|Você pra Sempre|Sandy & Junior||pop
+2004|Musa do verão|Felipe Dylon||pop
+2004|Você me vira a cabeça|Alcione||pagode
+2004|Encostar Na Tua|Ana Carolina||mpb
+2004|Do Seu Lado|Jota Quest||rock
+2005|Fui Eu|Zezé Di Camargo & Luciano||sertanejo
+2005|Quer Casar Comigo|Bruno & Marrone||sertanejo
+2005|Vamos fugir|Skank||rock
+2005|Você sempre será|Marjorie Estiano||pop
+2005|Um Minuto Para o Fim do Mundo|CPM 22||rock
+2005|Cadê Meu Amor|Zeca Pagodinho|4703334|pagode
+2005|Festa no Apê|Latino||pop
+2005|Sangue Bom|Marcelo D2|2904315531|rap
+2005|Na Frente do Reto|O Rappa||rock
+2005|Meu Ébano|Alcione||pagode
+2006|O Sol|Jota Quest||rock
+2006|É Isso Aí|Ana Carolina, Seu Jorge||mpb
+2006|Me Namora|Edu Ribeiro||reggae
+2006|Ai, Ai, Ai|Vanessa Da Mata||mpb
+2006|Se Ela Dança Eu Danço|MC Leozinho|3420320901|funk
+2006|Não Resisto a Nós Dois|Wanessa Camargo||pop
+2006|Quando A Chuva Passar|Ivete Sangalo||axe
+2006|Memórias|Pitty||rock
+2006|Desenho de Deus|Armandinho||reggae
+2006|Arrasta uma cadeira|Chitãozinho & Xororó e Roberto Carlos||sertanejo
+2007|Razões e emoções|NX Zero||rock
+2007|Natiruts Reggae Power|Natiruts||reggae
+2007|Eu Sei|Papas da Língua||rock
+2007|Deixo|Ivete Sangalo||axe
+2007|Depois do Amor|Belo (part. Perlla)|13350344|pagode
+2007|Se Quiser|Tania Mara||pop
+2007|Pra Não Morrer de Amor|Bruno & Marrone||sertanejo
+2007|Leilão|Cesar Menotti e Fabiano||sertanejo
+2007|Aqui|Capital Inicial||rock
+2007|Pontes Indestrutíveis|Charlie Brown Jr||rock
+2008|Boa Sorte / Good Luck|Vanessa Da Mata||mpb
+2008|Mina Do Condomínio|Seu Jorge||pagode
+2008|Tem Que Ser Você|Victor & Leo||sertanejo
+2008|1 Minuto|D’Black|3578231|soul
+2008|Exttravasa|Claudia Leitte|64107756|axe
+2008|Cedo ou tarde|NX Zero||rock
+2008|Coração Bandido|Leonardo||sertanejo
+2008|Coisas que eu sei|Danni Carlos||pop
+2008|Chega|Zezé Di Camargo e Luciano||sertanejo
+2008|Ciumenta|Cesar Menotti e Fabiano||sertanejo
+2009|Chora Me Liga|João Bosco e Vinícius|3567685|sertanejo
+2009|Versos simples|Chimarruts||reggae
+2009|Borboletas|Victor & Leo||sertanejo
+2009|Agenda|Belo e Ornella||pagode
+2009|Não tente me impedir|Bruno e Marrone|6087111|sertanejo
+2009|Sutilmente|Skank e Nando Reis||rock
+2009|Me encontra|Charlie Brown Jr||rock
+2009|Cadê Dalila|Ivete Sangalo|572234822|axe
+2009|Me Adora|Pitty||rock
+2009|Paga Pau|Fernando & Sorocaba||sertanejo
+2010|Fugidinha|Michel Teló||sertanejo
+2010|Amo Noite e Dia|Jorge & Mateus||sertanejo
+2010|Adrenalina|Luan Santana||sertanejo
+2010|Tapa na Cara|Zezé Di Camargo & Luciano||sertanejo
+2010|Tá vendo aquela Lua|Exaltasamba||pagode
+2010|Só Rezo|NX Zero||rock
+2010|Madri|Fernando & Sorocaba||sertanejo
+2010|As Máscaras|Claudia Leitte||axe
+2010|Estrela cadente|Victor e Leo||sertanejo
+2010|Só os loucos sabem|Charlie Brown Jr||rock
+2011|Pra você|Paula Fernandes||sertanejo
+2011|Amar não é Pecado|Luan Santana||sertanejo
+2011|Mentes tão bem|Zezé Di Camargo & Luciano||sertanejo
+2011|Ai Se Eu Te Pego (Assim você me mata)|Michel Teló||sertanejo
+2011|Água de Oceano|Victor & Leo||sertanejo
+2011|Balada (Tchê Tchê Rere)|Gusttavo Lima||sertanejo
+2011|Acelera Aê|Ivete Sangalo|7087499|axe
+2011|Abelha|João Bosco e Vinícius Part. Jorge e Mateus||sertanejo
+2011|A Gente Faz a Festa|Exaltasamba||pagode
+2011|Juras de Amor|Bruno & Marrone||sertanejo
+2012|Humilde Residência|Michel Teló||sertanejo
+2012|Assim Você Mata o Papai|Sorriso Maroto||pagode
+2012|Camaro amarelo|Munhoz e Mariano||sertanejo
+2012|Já Não Sei Mais Nada (Yo No Se Mañana)|Bruno & Marrone||sertanejo
+2012|Te Vivo|Luan Santana||sertanejo
+2012|Lê Lê Lê|João Neto e Frederico|16619093|sertanejo
+2012|É Tenso|Fernando & Sorocaba||sertanejo
+2012|Eu Sem Você|Paula Fernandes||sertanejo
+2012|Vem Ni Mim Dodge Ram|Israel Novaes part Gusttavo Lima|711682672|sertanejo
+2012|Não Me Perdoei|Victor & Leo|63249878|sertanejo
+2013|Vidro Fumê|Bruno & Marrone|56892231|sertanejo
+2013|Te esperando|Luan Santana Part. Giovanna Lancellotti||sertanejo
+2013|Vagalumes|Pollo (part. Ivo Mozart)|2220240687|rap
+2013|Show das Poderosas|Anitta||pop
+2013|Amor de Chocolate|Naldo Benny||funk
+2013|Jeito Carinhoso|Jads & Jadson||sertanejo
+2013|Piradinha|Gabriel Valim||sertanejo
+2013|Um Ser Amor|Paula Fernandes||sertanejo
+2013|Esse cara sou eu|Roberto Carlos||romantica
+2013|Desencana|Thiaguinho|79185145|pagode
+2014|Domingo de manhã|Marcos & Belutti||sertanejo
+2014|Cê Topa|Luan Santana||sertanejo
+2014|Os 10 Mandamentos do Amor|Eduardo Costa||sertanejo
+2014|Mozão|Lucas Lucco||sertanejo
+2014|Guerra Fria|Sorriso Maroto||pagode
+2014|Maus Bocados|Cristiano Araújo||sertanejo
+2014|Caraca Muleke|Thiaguinho||pagode
+2014|Zen|Anitta||pop
+2014|Fui Fiel|Gusttavo Lima||sertanejo
+2014|Sorte É Ter Você (Carolinas)|João Bosco e Vinicius||sertanejo
+2015|Escreve aí|Luan Santana||sertanejo
+2015|Suíte 14|Henrique & Diego ft. Mc Guimê||sertanejo
+2015|Mudando de Assunto|Henrique e Juliano||sertanejo
+2015|Aquele 1%|Marcos & Belutti part. Wesley Safadão||sertanejo
+2015|Vai Vendo|Lucas Lucco|113948690|sertanejo
+2015|Os Anjos Cantam|Jorge & Mateus||sertanejo
+2015|Que Sorte A Nossa|Matheus & Kauan||sertanejo
+2015|Bang|Anitta||pop
+2015|Hoje|Ludmilla||funk
+2015|Camarote|Wesley Safadão||forro
+2016|A Rosa e o Beija-Flor|Matheus & Kauan|105247442|sertanejo
+2016|Infiel|Marília Mendonça||sertanejo
+2016|10%|Maiara & Maraisa||sertanejo
+2016|Sosseguei|Jorge & Mateus||sertanejo
+2016|50 Reais|Naiara Azevedo Ft. Maiara e Maraisa||sertanejo
+2016|Como É Que A Gente Fica|Henrique e Juliano||sertanejo
+2016|Essa Mina É Louca|Anitta, Jhama|108075544|pop
+2016|Bumbum Granada|MCs Zaac & Jerry|1567856392|funk
+2016|Malandramente|Dennis, MCs Nandinho e Nego Bam||funk
+2016|Cheia de Marra|MC Livinho|924597942|funk
+2017|Acordando o Prédio|Luan Santana||sertanejo
+2017|Vidinha de balada|Henrique e Juliano||sertanejo
+2017|Te Assumi pro Brasil|Matheus & Kauan|143782654|sertanejo
+2017|Você Partiu Meu Coração|Nego do Borel, Anitta, Wesley Safadão|139665115|funk
+2017|Amante Não Tem Lar|Marília Mendonça||sertanejo
+2017|Loka|Simone & Simaria ft Anitta||sertanejo
+2017|Raspão|Henrique & Diego, Simone & Simaria|144388354|sertanejo
+2017|Bum Bum Tam Tam|MC Fioti|142124209|funk
+2017|K.O.|Pabllo Vittar||pop
+2017|Olha a Explosão|MC Kevinho||funk
+2018|Apelido Carinhoso|Gusttavo Lima||sertanejo
+2018|Largado às Traças|Zé Neto e Cristiano||sertanejo
+2018|Ao Vivo e a Cores|Matheus & Kauan, Anitta||sertanejo
+2018|Coladinha em Mim|Gustavo Mioto|433743792|sertanejo
+2018|Propaganda|Jorge e Mateus|463340522|sertanejo
+2018|Romance com Safadeza|Wesley Safadão, Anitta||forro
+2018|O Sol|Vitor Kley|4348294852|pop
+2018|Ta Tum Tum|MC Kevinho, Simone & Simaria||funk
+2018|Vai Malandra|Anitta, MC Zaac, Maejor||funk
+2018|Amor de Verdade|MC Kekel, MC Rita|903333202|funk
+2019|Lençol Dobrado|João Gustavo & Murilo|730294542|sertanejo
+2019|Quando a bad bater|Luan Santana||sertanejo
+2019|Notificação Preferida|Zé Neto & Cristiano||sertanejo
+2019|Vou Ter Que Superar|Matheus & Kauan, Marília Mendonça|650483992|sertanejo
+2019|Todo mundo vai sofrer|Marília Mendonça||sertanejo
+2019|Cobaia|Lauana Prado, Maiara & Maraisa||sertanejo
+2019|Atrasadinha|Felipe Araújo & Ferrugem||sertanejo
+2019|Quando a Vontade Bater|PK|641704032|funk
+2019|Tijolão|Jorge & Mateus||sertanejo
+2019|Solteiro Não Trai|Gustavo Mioto|598773612|sertanejo
+2020|Com ou sem mim|Gustavo Mioto||sertanejo
+2020|A gente fez amor|Gusttavo Lima||sertanejo
+2020|Liberdade provisória|Henrique e Juliano||sertanejo
+2020|Graveto|Marília Mendonça||sertanejo
+2020|S de Saudade|Luíza & Maurílio, Zé Neto & Cristiano|774466292|sertanejo
+2020|Barzinho Aleatório|Zé Neto & Cristiano||sertanejo
+2020|Ranking|Jorge & Mateus||sertanejo
+2020|Investe em Mim|Jonas Esticado|818815932|forro
+2020|Oh Juliana|MC Niack||funk
+2020|Litrão|Matheus & Kauan||sertanejo
+2021|Facas|Diego e Victor Hugo ft Bruno e Marrone|1100416582|sertanejo
+2021|Ficha limpa|Gusttavo Lima||sertanejo
+2021|Coração na Cama|Hugo & Guilherme||sertanejo
+2021|Batom de cereja|Israel e Rodolffo||sertanejo
+2021|Só Não Divulga|Fernando & Sorocaba, Tarcísio do Acordeon|1242848142|sertanejo
+2021|Arranhão|Henrique e Juliano||sertanejo
+2021|Ele É Ele, Eu Sou Eu|Wesley Safadão, Os Barões da Pisadinha||forro
+2021|Meu Pedaço de Pecado|João Gomes||forro
+2021|Baby Me Atende|Matheus Fernandes, Dilsinho||forro
+2021|Tapão na Raba|Raí Saia Rodada|1201837132|forro
+2022|Bloqueado|Gusttavo Lima||sertanejo
+2022|Mal Feito|Hugo & Guilherme, Marília Mendonça|1589171262|sertanejo
+2022|A maior saudade|Henrique e Juliano||sertanejo
+2022|Molhando o Volante|Jorge & Mateus|1567994302|sertanejo
+2022|Vai lá em casa hoje|George Henrique e Rodrigo, Marilia Mendonça||sertanejo
+2022|Haja Colírio|Guilherme & Benuto, Hugo & Guilherme|1790705617|sertanejo
+2022|Malvada|Zé Felipe||funk
+2022|Balanço da Rede|Matheus Fernandes, Xand Avião|1653003022|forro
+2022|Sentadona|Luísa Sonza, Davi Kneip, MC Frog|1692090357|funk
+2022|Malvadão 3|Xamã, Gustah, Neo Beats|1558829232|rap
+2023|Bombonzinho|Israel & Rodolffo, Ana Castela|1978300657|sertanejo
+2023|Erro gostoso|Simone Mendes||sertanejo
+2023|Leão|Marília Mendonça||sertanejo
+2023|Traumatizei|Henrique e Juliano||sertanejo
+2023|Duas Três|Guilherme & Benuto, Ana Castela|2130323117|sertanejo
+2023|Não Vitalício|Matheus & Kauan, Mari Fernandez|2126780487|sertanejo
+2023|Nosso quadro|Ana Castela||sertanejo
+2023|Lapada Dela|Grupo Menos É Mais, Matheus Fernandes|2103629427|pagode
+2023|Oi Balde|Zé Neto & Cristiano||sertanejo
+2023|Tá OK|Dennis, MC Kevin o Chris||funk
+2024|Dois tristes|Simone Mendes||sertanejo
+2024|Gosta de Rua|Felipe & Rodrigo|3774088012|sertanejo
+2024|Canudinho|Gusttavo Lima, Ana Castela|2422612575|sertanejo
+2024|Vazou na braquiara|Hugo e Guilherme||sertanejo
+2024|Barulho do Foguete|Zé Neto & Cristiano||sertanejo
+2024|Haverá Sinais|Jorge & Mateus, Lauana Prado|2652893202|sertanejo
+2024|Anestesiado|Murilo Huff||sertanejo
+2024|The Box Medley Funk 2|The Box, MC Brinquedo, MC Tuto|2743019481|funk
+2024|MTG Quem Não Quer Sou Eu|DJ Topo, Seu Jorge||funk
+2024|Let's Go 4|MC IG, DJ GBR|2448820055|funk
+2025|Tubarões|Diego & Victor Hugo|3648749602|sertanejo
+2025|Apaga Apaga Apaga|Danilo & Davi|2916157971|sertanejo
+2025|Última Saudade|Henrique & Juliano|3876591901|sertanejo
+2025|Oh Garota Eu Quero Você Só Pra Mim|Oruam, Zé Felipe, MC Tuto|3142026481|funk
+2025|Ilusão de Ótica|Matheus & Kauan, Ana Castela|3189321571|sertanejo
+2025|P do Pecado|Grupo Menos É Mais, Simone Mendes||pagode
+2025|Cópia Proibida|Léo Foguete|3145716341|forro
+2025|Famosinha|DJ Caio Vieira, MC Meno K|3250684331|funk
+2025|Resenha do Arrocha|J. Eskine|3105164311|forro
+2025|Fui Mlk|Nilo, MC Paiva||funk
+2026|Eu Te Seguro|Panda|3546914011|sertanejo
+2026|Posso Até Não Te Dar Flores|DJ Japa NK, MC Meno K, MC Ryan SP|3865414001|funk
+2026|Peão Todo Tatuado|Jeninho, Mariana Fagundes|3893226711|sertanejo
+2026|JETSKI|Pedro Sampaio, MC Meno K, Melody|3708173892|funk
+2026|Relíquia do 2T|DJ Gu, MC Vine7, MC Tuto|3820606441|funk
+2026|Carnívoro|MC Jacaré, MC Lele JP, DJ Japa NK|3843128551|funk
+2026|Cadeira Cativa|Zé Neto & Cristiano||sertanejo
+2026|Pela Última Vez|Grupo Menos É Mais, Nattan|3499654751|pagode
+2026|Faz Parte de Mim|MC Tuto, DJ Oreia|3814512552|funk
+2026|Não Mexe nas Minhas Gavetas|Danilo & Davi|3779252122|sertanejo

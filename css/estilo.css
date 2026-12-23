@@ -217,6 +217,39 @@ body.junina { background: #17306b; }
 .brigas h3 { grid-column: 1 / -1; font: 400 2rem/1 "Barrio", Impact, sans-serif; color: #fff; }
 .bateu { color: #ffcf00; }
 
+/* ===== Encarte de supermercado: ranking ===== */
+body.mercado { background: #fff; }
+.encarte { background: #d5202a; color: #fff; padding: 1.25rem max(clamp(1rem, 3vw, 2rem), calc((100vw - 1240px) / 2 + 2rem)) 1.4rem; }
+.encarte h1 { font: 400 clamp(2.6rem, 8vw, 5.6rem)/.95 "Permanent Marker", cursive; color: #fff200; }
+.encarte p { font-size: 1.375rem; font-weight: 700; margin: .4rem 0 .9rem; }
+.encarte button { color: #000; }
+#gondola { padding-bottom: 3rem; }
+#gondola > button { margin-left: max(clamp(1rem, 3vw, 2rem), calc((100vw - 1240px) / 2 + 2rem)); }
+.aviso-mercado { max-width: 1240px; margin: 1.5rem auto; padding: 0 clamp(1rem, 3vw, 2rem); font-size: 1.375rem; font-weight: 700; }
+.mercado .pagina h2 { font-family: "Permanent Marker", cursive; }
+.mercado .pagina ul { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.4rem 1.2rem; }
+.etiqueta { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: .9rem; align-items: start; background: #fff200; border: 3px solid #000; padding: .8rem; }
+.etiqueta b { display: block; font: 400 1.5rem/1 "Permanent Marker", cursive; color: #d5202a; }
+.preco { font: 400 4.2rem/1 "Permanent Marker", cursive; }
+.preco small { font-size: .5em; vertical-align: .55em; }
+.sua { position: absolute; right: -6px; top: -12px; rotate: 4deg; background: #0c7a3b; color: #fff; padding: .1rem .6rem; font-weight: 700; }
+
+/* ===== Cartaz de cartomante no poste: alma musical ===== */
+body.poste { background: repeating-linear-gradient(90deg, #0001 0 3px, #0000 3px 11px), linear-gradient(90deg, #0004, #fff3 38%, #0000 60%, #0005) center / min(100%, 1000px) 100% no-repeat, #8e9a9b; }
+.poste #tela { padding: 2rem 1rem 3rem; }
+.poste .linha { justify-content: center; margin-top: 2rem; }
+.cartomante { max-width: 720px; margin: 0 auto; background: linear-gradient(#ff6fae, #ff6fae) top / 100% calc(100% - 200px) no-repeat; padding: clamp(1.2rem, 5vw, 2.6rem) clamp(1.1rem, 5vw, 2.8rem) 0; rotate: -1deg; }
+.cartomante p { font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 700; line-height: 1.2; }
+.cartomante h1 { font: 400 clamp(2.5rem, 10.5vw, 5.6rem)/.95 "Bungee", sans-serif; margin: .9rem 0 1.1rem; overflow-wrap: normal; }
+.cartomante h1 span { display: block; font-size: .52em; margin-top: .25em; }
+.explica { max-width: 46ch; margin: 1.2rem auto 0; padding: .6rem 1rem; background: #fff; text-align: center; }
+#brasil { margin-top: .7rem; min-height: 1.2em; }
+.picote { display: flex; margin: 1.6rem calc(-1 * clamp(1.1rem, 5vw, 2.8rem)) 0; border-top: 3px dashed #000; height: 200px; }
+.picote li { flex: 1; margin: 0 3px; background: #ff6fae; writing-mode: vertical-rl; display: grid; place-items: center start; padding-top: .8rem; transform-origin: top; }
+.picote li:nth-child(odd) { rotate: 1.5deg; } .picote li:nth-child(3n) { rotate: -2deg; }
+.picote span { font-size: 1.1875rem; font-weight: 700; line-height: 1.1; }
+.picote b { font-size: 1.5rem; }
+
 /* ===== Campo de várzea: deathmatch ===== */
 body.campo { background: repeating-linear-gradient(90deg, #2f9e3f 0 90px, #278c36 90px 180px); color: #fff; }
 .campo #tela { display: flex; flex-direction: column; }
@@ -238,7 +271,7 @@ body.campo { background: repeating-linear-gradient(90deg, #2f9e3f 0 90px, #278c3
   .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spotify { right: -5px; }
   .pagina ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
-  .junina .pagina .brigas { grid-template-columns: 1fr; }
+  .junina .pagina .brigas, .mercado .pagina ul { grid-template-columns: 1fr; }
   .figurinha .nome { font-size: 1rem; } .figurinha .artista { font-size: .9375rem; }
   .campea { grid-template-columns: 1fr; } .lambe { max-width: 300px; }
   .duelo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; align-content: center; margin: 8px; padding: 1rem .6rem; }

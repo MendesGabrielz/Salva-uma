@@ -116,6 +116,7 @@ function inicio() {
         ${n && vazio >= 0 ? '<button data-acao="resultado">Ver meu álbum</button>' : ''}
         ${daParaComparar() ? '<button data-acao="combina">Comparar com o amigo</button>' : ''}
         ${n > 1 ? '<button data-acao="mata">Deathmatch</button>' : ''}
+        ${n ? '<button data-acao="ranking">Ranking do Brasil</button>' : ''}
         ${n ? '<button data-acao="zerar">Começar do zero</button>' : ''}
       </div>
       <div class="pula">
@@ -124,8 +125,8 @@ function inicio() {
         <button data-acao="pular">Começar daqui</button>
       </div>
     </div>
-    <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="pular" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
-    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>
+    <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * Math.min(10, ANOS.length - ANOS.indexOf(ano))); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="pular" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
+    <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante, a base são os rankings da Pro-Música Brasil, que soma as plataformas de streaming, e as retrospectivas de Spotify, Deezer e YouTube. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>
     <footer class="assina"><b>Feito por Gabriel Mendes</b>
       <a href="https://www.instagram.com/mendes_gabrielz/" target="_blank" rel="noopener">Instagram: @mendes_gabrielz</a>
       <a href="https://github.com/MendesGabrielz" target="_blank" rel="noopener">GitHub: MendesGabrielz</a>
@@ -255,6 +256,8 @@ function resultado(base = escolhas, deAmigo = false) {
       <div class="linha">${deAmigo ? `<button class="cheio" data-acao="desafio">Jogar e comparar</button>${daParaComparar() ? '<button data-acao="combina">Ver se combinam</button>' : ''}` : `
         <button class="cheio" data-acao="imagem" ${n ? '' : 'disabled'}>Compartilhar imagem</button>
         <button data-acao="link" ${n ? '' : 'disabled'}>Desafiar um amigo</button>
+        ${n >= MINIMO_ALMA ? '<button data-acao="alma">Minha alma musical</button>' : ''}
+        ${n ? '<button data-acao="ranking">Ranking do Brasil</button>' : ''}
         ${daParaComparar() ? '<button data-acao="combina">Comparar com o amigo</button>' : ''}
         ${falta ? '<button data-acao="continuar">Continuar escolhendo</button>' : comeco ? `<button data-acao="antigos">Jogar desde ${ANOS[0]}</button>` : ''}`}
         ${n > 1 ? `<button data-acao="mata" data-amigo="${deAmigo ? 1 : ''}">Deathmatch</button>` : ''}
@@ -283,6 +286,83 @@ function combina() {
     </header>
     ${iguais.length ? `<section class="pagina"><h2>Deu match</h2><ul>${iguais.map(i => `<li>${figura(escolhas, i, ANOS[i])}</li>`).join('')}</ul></section>` : ''}
     ${brigas.length ? `<section class="pagina"><h2>Deu briga</h2><ul class="brigas">${brigas.map(i => `<li><h3>${ANOS[i]}</h3>${figura(escolhas, i, 'Você')}${figura(amigo, i, 'Amigo')}</li>`).join('')}</ul></section>` : ''}`, 'junina');
+}
+
+/* ---------- Placar do Brasil ---------- */
+let pedidoPlacar = null;
+const placarBrasil = () => pedidoPlacar ||= fetch('/api/votos', { signal: AbortSignal.timeout(8000) })
+  .then(async r => { if (!r.ok) throw new Error(r.status); const { anos } = await r.json(); return ANOS.map((a, i) => apura(DO_ANO[i].map(m => anos[a]?.[m.dz] || 0))); })
+  .catch(e => { pedidoPlacar = null; throw e; });
+const votados = () => ANOS.map((_, i) => i).filter(i => escolhas[i] !== '-');
+
+// Só mostra os anos em que a pessoa já votou, para o ranking não entregar a favorita antes da hora.
+async function ranking() {
+  const meus = votados(), faltam = ANOS.length - meus.length;
+  mostra(`<header class="encarte"><h1>Ranking do Brasil</h1><p>A mais salva de cada ano, atualizada de hora em hora.</p>
+      <div class="linha">${proximoVazio() >= 0 ? '<button data-acao="continuar">Continuar escolhendo</button>' : ''}<button data-acao="resultado">Ver meu álbum</button><button data-acao="inicio">Início</button></div></header>
+    <div id="gondola"><p class="aviso-mercado" role="status">Contando os votos…</p></div>`, 'mercado');
+  const gondola = $('#gondola');
+  let tudo;
+  try { tudo = await placarBrasil(); } catch {
+    if (gondola.isConnected) gondola.innerHTML = '<p class="aviso-mercado" role="status">Os votos não carregaram.</p><button data-acao="ranking">Tentar de novo</button>';
+    return;
+  }
+  if (!gondola.isConnected) return;
+  const etiqueta = i => {
+    const { total, lideres, pct } = tudo[i], minha = lideres.includes(+escolhas[i]), n = minha ? +escolhas[i] : lideres[0];
+    return `<li class="etiqueta">${disco(i, n)}<div><b>${ANOS[i]}</b>${textos(DO_ANO[i][n])}<p class="preco">${pct}<small>%</small></p>
+      <p>de ${total.toLocaleString('pt-BR')} ${total === 1 ? 'voto' : 'votos'}${lideres.length === 2 ? `, empatada com ${esc(DO_ANO[i][lideres.find(x => x !== n)].t)}` : lideres.length > 2 ? `, empatada com mais ${lideres.length - 1}` : ''}</p>${minha ? '<span class="sua">Você salvou</span>' : ''}</div></li>`;
+  };
+  const com = meus.filter(i => tudo[i].total);
+  const disputas = com.filter(i => tudo[i].total >= 10).sort((a, b) => tudo[a].folga - tudo[b].folga).slice(0, 3);
+  const secao = (nome, itens) => itens.length ? `<section class="pagina"><h2>${nome}</h2><ul>${itens.map(etiqueta).join('')}</ul></section>` : '';
+  gondola.innerHTML = `${com.length ? '' : '<p class="aviso-mercado">Seus votos entram na próxima contagem. Volte em uma hora.</p>'}
+    ${com.length > 3 ? secao('As mais disputadas', disputas) : ''}${secao('Ano a ano', com)}
+    ${faltam ? `<p class="aviso-mercado">${faltam === 1 ? 'Falta 1 ano' : `Faltam ${faltam} anos`} aqui. Cada um aparece depois que você vota nele.</p>` : ''}`;
+}
+
+/* ---------- Alma musical: cartaz de cartomante no poste ---------- */
+const MINIMO_ALMA = 5;
+const ESTILOS = {
+  mpb: ['MPB', 'Você presta atenção na letra e explica para quem não pediu.'],
+  rock: ['Rock', 'Você ainda acha que vai montar aquela banda.'],
+  pop: ['Pop', 'Você sabe o refrão antes de saber o nome da música.'],
+  pagode: ['Samba e pagode', 'Você batuca na mesa antes de a comida chegar.'],
+  sertanejo: ['Sertanejo', 'Você sofre bonito e ainda pede mais uma.'],
+  axe: ['Axé', 'Para você, o ano tem doze carnavais.'],
+  funk: ['Funk', 'Você não chega na festa. A festa começa quando você chega.'],
+  forro: ['Forró', 'Você chama para dançar primeiro e pergunta o nome depois.'],
+  rap: ['Rap', 'Você decorou todas as letras, até as mais compridas.'],
+  romantica: ['Música romântica', 'Você já mandou música no lugar de pedir desculpa.'],
+  soul: ['Soul', 'Você faz a faxina de casa parecer pista de dança.'],
+  reggae: ['Reggae', 'Você vai resolver isso amanhã, na praia.'],
+  lambada: ['Lambada', 'Você vê espaço no chão e já quer rodar.']
+};
+const nomeDecada = d => `anos ${d < 2000 ? d % 100 : d}`;
+const minhaAlma = () => calculaAlma(votados().map(i => [salva(escolhas, i), DO_ANO[i]]));
+let fraseBrasil = '';
+
+async function alma() {
+  const { alma, decada, estilos } = minhaAlma(), [nome, frase] = ESTILOS[alma];
+  fraseBrasil = '';
+  mostra(`<article class="cartomante">
+      <p>Vejo tudo. Pelas suas ${votados().length} músicas, a sua alma é</p>
+      <h1>${nome} <span>dos ${nomeDecada(decada)}</span></h1>
+      <p class="frase">${frase}</p>
+      <p id="brasil"></p>
+      <ul class="picote" aria-label="Estilos do seu álbum">${estilos.slice(0, 6).map(x => `<li><span><b>${x.pct}%</b> ${ESTILOS[x.e][0]}</span></li>`).join('')}</ul>
+    </article>
+    <div class="linha"><button class="cheio" data-acao="imagem">Compartilhar imagem</button><button data-acao="link">Desafiar um amigo</button><button data-acao="resultado">Ver meu álbum</button><button data-acao="inicio">Início</button></div>
+    <p class="explica">A alma é o estilo que você puxou acima do normal, descontando o que mais aparece na lista. As tiras mostram o álbum como ele é.</p>`, 'poste');
+  const lugar = $('#brasil');
+  try {
+    const tudo = await placarBrasil();
+    // Ano com um voto só não diz nada sobre o Brasil.
+    const vale = votados().filter(i => tudo[i].total > 1), junto = vale.filter(i => tudo[i].lideres.includes(+escolhas[i])).length;
+    if (vale.length < MINIMO_ALMA || !lugar.isConnected) return;
+    const contra = vale.length - junto;
+    lugar.textContent = fraseBrasil = contra > junto ? `Você discorda do Brasil em ${contra} de ${vale.length} anos.` : `Você vai com o Brasil em ${junto} de ${vale.length} anos.`;
+  } catch {}   // sem o placar, o cartaz só fica sem essa frase
 }
 
 const nomeFase = n => n === 2 ? 'Final' : n <= 4 ? 'Semifinal' : n <= 8 ? 'Quartas de final' : n <= 16 ? 'Oitavas de final' : `${n} na disputa`;
@@ -328,7 +408,7 @@ async function fazImagem(base, i) {
   escreve(m ? 'É a minha campeã do Brasil' : 'E você, salva quais?', 420, 58, '#1746a2', texto);
   escreve('Salva uma', 1700, 130, '#ffffff', texto);
   const ids = ANOS.map((_, k) => k).filter(k => salva(base, k));
-  const col = ids.length > 30 ? 7 : ids.length > 12 ? 5 : ids.length > 4 ? 3 : 2;
+  const col = ids.length > 56 ? 8 : ids.length > 30 ? 7 : ids.length > 12 ? 5 : ids.length > 4 ? 3 : 2;
   const lado = Math.min(960 / col, 1060 / Math.ceil(ids.length / col));
   const imgs = await Promise.all(ids.map(k => carregaImg(salva(base, k).capa)));
   ids.forEach((k, n) => {
@@ -343,12 +423,45 @@ async function fazImagem(base, i) {
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 
+async function fazAlma() {
+  await Promise.all(['80px "Bungee"', '700 40px "Barlow Semi Condensed"'].map(f => document.fonts.load(f)));
+  const { alma, decada, estilos } = minhaAlma(), [nome, frase] = ESTILOS[alma];
+  const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 }), x = c.getContext('2d');
+  x.fillStyle = '#8e9a9b'; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = '#ff6fae'; x.fillRect(60, 230, 960, 1130);
+  x.fillStyle = '#000'; x.textBaseline = 'top';
+  let y = 290;
+  const texto = '"Barlow Semi Condensed"';
+  const escreve = (txt, tam, fonte = texto, entre = 1.12) => {
+    x.font = `${fonte === texto ? 700 : 400} ${tam}px ${fonte}`;
+    // A palavra mais comprida manda no tamanho; o resto quebra em linhas.
+    const larga = Math.max(...txt.split(' ').map(p => x.measureText(p).width));
+    if (larga > 840) { tam *= 840 / larga; x.font = `${fonte === texto ? 700 : 400} ${tam}px ${fonte}`; }
+    let linha = '';
+    for (const p of txt.split(' ')) { if (linha && x.measureText(linha + ' ' + p).width > 840) { x.fillText(linha, 120, y); y += tam * entre; linha = p; } else linha = linha ? linha + ' ' + p : p; }
+    x.fillText(linha, 120, y); y += tam * entre;
+  };
+  escreve('Vejo tudo. A minha alma musical é', 70); y += 26;
+  escreve(nome, 180, '"Bungee"', .98); escreve(`dos ${nomeDecada(decada)}`, 96, '"Bungee"'); y += 34;
+  escreve(frase, 70); y += 20;
+  if (fraseBrasil) escreve(fraseBrasil.replace('Você discorda', 'Eu discordo').replace('Você vai', 'Eu vou'), 70);
+  const tiras = estilos.slice(0, 6), w = 960 / tiras.length;
+  tiras.forEach((s, i) => {
+    x.save(); x.translate(60 + i * w + w / 2, 1372); x.rotate([.03, -.02, .04, -.03, .02, -.04][i]);
+    x.fillStyle = '#ff6fae'; x.fillRect(-w / 2 + 5, 0, w - 10, 370);
+    x.rotate(Math.PI / 2); x.fillStyle = '#000'; x.textBaseline = 'middle';
+    x.font = `700 50px ${texto}`; x.fillText(`${s.pct}% ${ESTILOS[s.e][0]}`, 20, 0, 335); x.restore();
+  });
+  x.textAlign = 'center'; x.font = `700 54px ${texto}`; x.fillStyle = '#000'; x.fillText(`E a sua? ${location.host}`, 540, 1785, 960);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+
 async function compartilhaImagem(botao) {
   const fim = torneio?.fila.length === 1 && $('.campea');
   const base = fim ? torneio.base : escolhas;
   botao.disabled = true;
   try {
-    const arq = new File([await fazImagem(base, fim ? torneio.fila[0] : null)], 'salva-uma.png', { type: 'image/png' });
+    const arq = new File([await ($('.cartomante') ? fazAlma() : fazImagem(base, fim ? torneio.fila[0] : null))], 'salva-uma.png', { type: 'image/png' });
     const dados = { files: [arq], text: `Salvei uma música do Brasil por ano. Faz a sua: ${meuLink(base)}` };
     // No computador baixa direto: o painel de compartilhar do Windows raramente leva a imagem adiante.
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.(dados)) await navigator.share(dados);
@@ -379,6 +492,8 @@ const acoes = {
     jogo(i);
   },
   combina: () => combina(),
+  ranking: () => ranking(),
+  alma: () => alma(),
   albumAmigo: () => resultado(amigo, true),
   todas: () => { show.cartas.forEach(c => c.classList.add('visto')); encerraShow(); },
   salvar: d => {
