@@ -152,7 +152,7 @@ body.zap { background: radial-gradient(circle at 20px 24px, transparent 0 7px, #
 .votos::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #fff; }
 .votos.lider::before { background: #ffcf00; }
 .votos b { position: relative; display: block; padding: 0 .5rem; font: 700 1.25rem/34px "Barlow Semi Condensed", sans-serif; text-align: left; }
-.spotify { position: absolute; z-index: 2; top: -9px; left: -8px; width: 28px; height: 28px; border-radius: 50%; background: #000; border: 2px solid #000; rotate: -16deg; }
+.spotify { position: absolute; z-index: 2; bottom: -9px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: #000; border: 2px solid #000; rotate: -16deg; }
 .spotify::before { content: ""; position: absolute; inset: -8px; } /* área de toque maior que o desenho */
 .spotify svg { display: block; width: 100%; height: 100%; fill: #1ed760; }
 .spotify:hover svg { fill: #3be477; }
@@ -233,7 +233,7 @@ body.campo { background: repeating-linear-gradient(90deg, #2f9e3f 0 90px, #278c3
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topo nav { margin-left: 0; }
   .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spotify { left: -5px; }
+  .spotify { right: -5px; }
   .pagina ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
   .junina .pagina .brigas { grid-template-columns: 1fr; }
   .figurinha .nome { font-size: 1rem; } .figurinha .artista { font-size: .9375rem; }
