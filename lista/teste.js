@@ -1,8 +1,8 @@
 // node lista/teste.js
 const fs = require('fs'), vm = require('vm'), assert = require('assert');
 const c = vm.createContext({});
-vm.runInContext(['musicas.js', 'regras.js'].map(f => fs.readFileSync(__dirname + '/../js/' + f, 'utf8')).join('\n') + '\nthis.x={MUSICAS,validaEscolhas,trocaEscolha,embaralha,venceDuelo}', c);
-const { MUSICAS, validaEscolhas, trocaEscolha, embaralha, venceDuelo } = c.x;
+vm.runInContext(['musicas.js', 'regras.js'].map(f => fs.readFileSync(__dirname + '/../js/' + f, 'utf8')).join('\n') + '\nthis.x={MUSICAS,validaEscolhas,trocaEscolha,embaralha,venceDuelo,comparaAlbuns}', c);
+const { MUSICAS, validaEscolhas, trocaEscolha, embaralha, venceDuelo, comparaAlbuns } = c.x;
 for (let ano = 1970; ano <= 2025; ano++) assert.equal(MUSICAS.filter(m => m.ano === ano).length, 10, `ano ${ano}`);
 for (const m of MUSICAS) assert(m.capa && m.dz, `sem capa ou áudio: ${m.ano} ${m.t}`);
 for (let n = 2; n <= 56; n++) {
@@ -13,6 +13,11 @@ for (let n = 2; n <= 56; n++) {
 assert.equal(validaEscolhas('12-', 3), '12-');
 for (const ruim of ['12', '12x', '', null, '<b>']) assert.equal(validaEscolhas(ruim, 3), null);
 assert.equal(trocaEscolha('---', 1, '7'), '-7-');
+
+const compara = (a, b) => JSON.parse(JSON.stringify(comparaAlbuns(a, b)));
+assert.deepEqual(compara('12-4', '1-34'), { juntos: [0, 3], iguais: [0, 3], pct: 100 });
+assert.deepEqual(compara('123', '129'), { juntos: [0, 1, 2], iguais: [0, 1], pct: 67 });
+assert.deepEqual(compara('1-', '-1'), { juntos: [], iguais: [], pct: 0 });
 
 // Votos: recusa entrada ruim antes de tocar no banco e monta a resposta certa.
 (async () => {

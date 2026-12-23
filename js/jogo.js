@@ -14,10 +14,23 @@ const le = k => { try { return localStorage.getItem('salva-' + k); } catch { ret
 let escolhas = validaEscolhas(le('escolhas'), ANOS.length) || VAZIO;
 let atual = 0;
 let torneio = null;   // { fila, passou, base } com posições de ANOS; base = escolhas que entraram na chave
-const amigo = validaEscolhas(new URLSearchParams(location.hash.slice(1)).get('s'), ANOS.length);
 
 const salva = (base, i) => base[i] === '-' ? null : DO_ANO[i][+base[i]];
 const quantas = base => [...base].filter(c => c !== '-').length;
+
+// Ano em que a pessoa decidiu começar. Os anteriores só contam se ela escolheu algo neles.
+let comeco = ANOS.includes(+le('comeco')) ? ANOS.indexOf(+le('comeco')) : 0;
+const comecaEm = i => { comeco = i; guarda('comeco', ANOS[i]); };
+const conta = i => i >= comeco || escolhas[i] !== '-';
+const totalAnos = () => ANOS.filter((_, i) => conta(i)).length;
+const proximoVazio = () => escolhas.indexOf('-', comeco);
+
+// O álbum recebido por link fica guardado para comparar no fim. Abrir o próprio link não conta como amigo.
+const doLink = validaEscolhas(new URLSearchParams(location.hash.slice(1)).get('s'), ANOS.length);
+const chegou = doLink && doLink !== escolhas && quantas(doLink) ? doLink : null;
+if (chegou) guarda('amigo', chegou);
+const amigo = chegou || validaEscolhas(le('amigo'), ANOS.length);
+const daParaComparar = () => amigo && comparaAlbuns(escolhas, amigo).juntos.length > 0;
 
 /* ---------- Áudio ---------- */
 const audio = new Audio();
@@ -92,19 +105,25 @@ const cartao = (i, n, botao, classe = '') => {
 };
 
 function inicio() {
-  const n = quantas(escolhas);
+  const n = quantas(escolhas), vazio = proximoVazio();
   const decadas = [['Vinil', 1970], ['Fita K7', 1980], ['CD de camelô', 1990], ['MP3', 2000], ['Paredão', 2010], ['Áudio no zap', 2020]];
   mostra(`<div class="muro-letra">
       <h1>Salva uma</h1>
       <p>10 sucessos do Brasil por ano, de ${ANOS[0]} a ${ANOS.at(-1)}. Só um se salva.</p>
       <div class="linha">
-        <button class="cheio" data-acao="continuar">${n && n < ANOS.length ? `Continuar em ${ANOS[escolhas.indexOf('-')]}` : n ? 'Ver meu álbum' : 'Começar em 1970'}</button>
-        ${n && n < ANOS.length ? '<button data-acao="resultado">Ver meu álbum</button>' : ''}
+        <button class="cheio" data-acao="continuar">${vazio < 0 ? 'Ver meu álbum' : `${n ? 'Continuar' : 'Começar'} em ${ANOS[vazio]}`}</button>
+        ${n && vazio >= 0 ? '<button data-acao="resultado">Ver meu álbum</button>' : ''}
+        ${daParaComparar() ? '<button data-acao="combina">Comparar com o amigo</button>' : ''}
         ${n > 1 ? '<button data-acao="mata">Deathmatch</button>' : ''}
         ${n ? '<button data-acao="zerar">Começar do zero</button>' : ''}
       </div>
+      <div class="pula">
+        <label for="pula-ano">Pule para o ano</label>
+        <select id="pula-ano">${ANOS.map((a, k) => `<option value="${k}" ${k === (comeco || ANOS.indexOf(1990)) ? 'selected' : ''}>${a}</option>`).join('')}</select>
+        <button data-acao="pular">Começar daqui</button>
+      </div>
     </div>
-    <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="ano" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
+    <ul class="vitrine">${decadas.map(([nome, ano]) => { const i = ANOS.indexOf(ano) + Math.floor(Math.random() * (ano === 2020 ? 6 : 10)); return cartao(i, Math.floor(Math.random() * 10), `<button class="salvar" data-acao="pular" data-i="${ANOS.indexOf(ano)}" aria-label="${nome}: ir para ${ano}">${nome}<br>Ir para ${ano}</button>`); }).join('')}</ul>
     <p class="creditos">Músicas escolhidas entre as mais bem colocadas do <a href="https://maistocadas.mus.br/" target="_blank" rel="noopener">Mais Tocadas</a>, só artistas do Brasil. De 2015 em diante entram também sucessos da internet, fora das paradas de rádio. Capas e trechos do Deezer. Os votos são anônimos: guardamos só um código aleatório do seu navegador.</p>`, 'muro');
 }
 
@@ -118,11 +137,11 @@ function jogo(i, votou = false) {
   const c = cena(ANOS[i]);
   mostra(`<header class="topo">
       <h1 class="ano">${ANOS[i]}</h1>
-      <p class="recado">${RECADOS[c]}<br>${quantas(escolhas)} de ${ANOS.length} anos salvos</p>
+      <p class="recado">${RECADOS[c]}<br>${quantas(escolhas)} de ${totalAnos()} anos salvos</p>
       <nav class="linha">
         <button data-acao="ano" data-i="${i - 1}" ${i ? '' : 'hidden'}>Ano anterior</button>
         <select id="ir-ano" aria-label="Ir para o ano">${ANOS.map((a, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${a}${escolhas[k] === '-' ? '' : ' ✓'}</option>`).join('')}</select>
-        <button data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? 'Próximo ano' : 'Ver meu álbum'}</button>
+        <button data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? 'Próximo ano' : rotuloFim()}</button>
         <button data-acao="inicio">Sair</button>
       </nav>
     </header>
@@ -132,7 +151,9 @@ function jogo(i, votou = false) {
   else if (!vistos.has(i)) apresenta(i);
 }
 
-const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : resultado();
+const fim = () => daParaComparar() ? combina() : resultado();
+const rotuloFim = () => daParaComparar() ? 'Ver se combinam' : 'Ver meu álbum';
+const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : fim();
 
 /* ---------- Apresentação: uma música por vez, no meio da tela ---------- */
 const vistos = new Set();
@@ -178,7 +199,9 @@ const eu = le('id') || novoId();
 
 async function mostraVotos(i, votou) {
   const grade = $('.grade'), barra = $('#barra'), dz = salva(escolhas, i).dz;
-  const seguir = `<button class="cheio" data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? `Ir para ${ANOS[i + 1]}` : 'Ver meu álbum'}</button>`;
+  const dele = amigo && salva(amigo, i);
+  const recado = !dele ? '' : dele.dz === dz ? '<span class="bateu">Bateu com o seu amigo!</span>' : `<span>Seu amigo salvou ${esc(dele.t)}</span>`;
+  const seguir = `${recado}<button class="cheio" data-acao="ano" data-i="${i + 1}">${i + 1 < ANOS.length ? `Ir para ${ANOS[i + 1]}` : rotuloFim()}</button>`;
   barra.innerHTML = `<span>Contando os votos…</span>${seguir}`;
   let votos;
   try {
@@ -201,21 +224,42 @@ async function mostraVotos(i, votou) {
 }
 
 function resultado(base = escolhas, deAmigo = false) {
-  const n = quantas(base);
+  const n = quantas(base), falta = !deAmigo && proximoVazio() >= 0;
   const decadas = [...new Set(ANOS.map(a => Math.floor(a / 10) * 10))];
   mostra(`<header class="capa-album">
       <h1>${deAmigo ? 'O álbum que te mandaram' : 'Meu álbum'}</h1>
-      <p>${n === ANOS.length ? 'Completo: 56 músicas salvas' : `${n} de ${ANOS.length} músicas salvas`}</p>
-      <div class="linha">${deAmigo ? '<button class="cheio" data-acao="continuar">Fazer o meu álbum</button>' : `
+      <p>${deAmigo ? `${n} ${n === 1 ? 'música salva' : 'músicas salvas'}. Salve as suas e veja se vocês combinam.` : falta ? `${n} de ${totalAnos()} músicas salvas` : `Completo: ${n} músicas salvas`}</p>
+      <div class="linha">${deAmigo ? `<button class="cheio" data-acao="desafio">Jogar e comparar</button>${daParaComparar() ? '<button data-acao="combina">Ver se combinam</button>' : ''}` : `
         <button class="cheio" data-acao="imagem" ${n ? '' : 'disabled'}>Compartilhar imagem</button>
-        <button data-acao="link" ${n ? '' : 'disabled'}>Copiar link</button>
-        ${n < ANOS.length ? '<button data-acao="continuar">Continuar escolhendo</button>' : ''}`}
+        <button data-acao="link" ${n ? '' : 'disabled'}>Desafiar um amigo</button>
+        ${daParaComparar() ? '<button data-acao="combina">Comparar com o amigo</button>' : ''}
+        ${falta ? '<button data-acao="continuar">Continuar escolhendo</button>' : comeco ? `<button data-acao="antigos">Jogar desde ${ANOS[0]}</button>` : ''}`}
         ${n > 1 ? `<button data-acao="mata" data-amigo="${deAmigo ? 1 : ''}">Deathmatch</button>` : ''}
         <button data-acao="inicio">Início</button></div>
     </header>
-    ${decadas.map(d => { const itens = ANOS.map((ano, i) => [ano, i]).filter(([ano, i]) => ano - ano % 10 === d && (!deAmigo || salva(base, i))); return itens.length ? `<section class="pagina"><h2>Anos ${String(d).slice(d < 2000 ? 2 : 0)}</h2><ul>${itens.map(([ano, i]) => { const m = salva(base, i); return m
+    ${decadas.map(d => { const itens = ANOS.map((ano, i) => [ano, i]).filter(([ano, i]) => ano - ano % 10 === d && (deAmigo ? salva(base, i) : conta(i))); return itens.length ? `<section class="pagina"><h2>Anos ${String(d).slice(d < 2000 ? 2 : 0)}</h2><ul>${itens.map(([ano, i]) => { const m = salva(base, i); return m
       ? `<li class="figurinha"><b>${ano}</b>${disco(i, +base[i])}${textos(m)}</li>`
       : `<li><button class="vazia" data-acao="ano" data-i="${i}" aria-label="Escolher a música de ${ano}"><b>${ano}</b>Escolher</button></li>`; }).join('')}</ul></section>` : ''; }).join('')}`, 'album');
+}
+
+/* ---------- Correio elegante: o seu álbum contra o do amigo ---------- */
+function combina() {
+  const { juntos, iguais, pct } = comparaAlbuns(escolhas, amigo);
+  const brigas = juntos.filter(i => !iguais.includes(i));
+  // São 10 músicas por ano, então no chute dois álbuns batem em uns 10%.
+  const veredito = pct >= 50 ? 'Podem dividir o mesmo fone.' : pct >= 30 ? 'Dá para montar uma playlist juntos.' : pct >= 15 ? 'Um escolhe a música da ida, o outro a da volta.' : 'Melhor cada um com o seu fone.';
+  const figura = (base, i, topo) => `<div class="figurinha"><b>${topo}</b>${disco(i, +base[i])}${textos(salva(base, i))}</div>`;
+  mostra(`<header class="correio">
+      <div class="bilhete">
+        <h1>Vocês combinam <strong>${pct}%</strong></h1>
+        <p>${iguais.length ? `Salvaram a mesma música em ${iguais.length} de ${juntos.length} ${juntos.length === 1 ? 'ano' : 'anos'}.` : `Nenhuma igual em ${juntos.length} ${juntos.length === 1 ? 'ano' : 'anos'}.`} ${veredito}</p>
+      </div>
+      <div class="linha"><button class="cheio" data-acao="link">Mandar o meu de volta</button>
+        ${proximoVazio() >= 0 ? '<button data-acao="continuar">Continuar escolhendo</button>' : ''}
+        <button data-acao="resultado">Ver meu álbum</button><button data-acao="albumAmigo">Ver o álbum do amigo</button><button data-acao="inicio">Início</button></div>
+    </header>
+    ${iguais.length ? `<section class="pagina"><h2>Deu match</h2><ul>${iguais.map(i => `<li>${figura(escolhas, i, ANOS[i])}</li>`).join('')}</ul></section>` : ''}
+    ${brigas.length ? `<section class="pagina"><h2>Deu briga</h2><ul class="brigas">${brigas.map(i => `<li><h3>${ANOS[i]}</h3>${figura(escolhas, i, 'Você')}${figura(amigo, i, 'Amigo')}</li>`).join('')}</ul></section>` : ''}`, 'junina');
 }
 
 const nomeFase = n => n === 2 ? 'Final' : n <= 4 ? 'Semifinal' : n <= 8 ? 'Quartas de final' : n <= 16 ? 'Oitavas de final' : `${n} na disputa`;
@@ -300,17 +344,29 @@ const comecaMata = base => { torneio = { fila: embaralha(ANOS.map((_, i) => i).f
 
 const acoes = {
   previa: d => tocaPrevia(DO_ANO[d.dataset.i][d.dataset.n], d),
-  ano: d => +d.dataset.i < ANOS.length ? jogo(+d.dataset.i) : resultado(),
+  ano: d => +d.dataset.i < ANOS.length ? jogo(+d.dataset.i) : fim(),
+  pular: d => { const i = +(d.dataset.i ?? $('#pula-ano').value); comecaEm(i); jogo(i); },
+  antigos: () => { comecaEm(0); acoes.continuar(); },
+  // Vai para o primeiro ano que o amigo jogou e a pessoa ainda não, para ter o que comparar.
+  desafio: () => {
+    const i = [...amigo].findIndex((c, k) => c !== '-' && escolhas[k] === '-');
+    if (i < 0) return combina();
+    history.replaceState(null, '', location.pathname);
+    if (i < comeco || !quantas(escolhas)) comecaEm(i);
+    jogo(i);
+  },
+  combina: () => combina(),
+  albumAmigo: () => resultado(amigo, true),
   todas: () => { show.cartas.forEach(c => c.classList.add('visto')); encerraShow(); },
   salvar: d => {
     escolhas = trocaEscolha(escolhas, atual, d.dataset.n);
     guarda('escolhas', escolhas);
     jogo(atual, true);
   },
-  continuar: () => { history.replaceState(null, '', location.pathname); const i = escolhas.indexOf('-'); i < 0 ? resultado() : jogo(i); },
+  continuar: () => { history.replaceState(null, '', location.pathname); const i = proximoVazio(); i < 0 ? fim() : jogo(i); },
   inicio: () => { history.replaceState(null, '', location.pathname); inicio(); },
   resultado: () => resultado(),
-  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo?`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); jogo(0); } },
+  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo?`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); comecaEm(0); inicio(); } },
   mata: d => {
     const base = d.dataset.amigo ? amigo : escolhas;
     let velho = null;
@@ -321,7 +377,14 @@ const acoes = {
   revanche: () => comecaMata(torneio.base),
   vence: d => { torneio = { ...venceDuelo(torneio, +d.dataset.i), base: torneio.base }; mata(); },
   imagem: compartilhaImagem,
-  link: async () => { try { await navigator.clipboard.writeText(meuLink(escolhas)); avisa('Link copiado'); } catch { prompt('Copie o link:', meuLink(escolhas)); } }
+  link: async () => {
+    const url = meuLink(escolhas);
+    try {
+      if (matchMedia('(pointer: coarse)').matches && navigator.share) return await navigator.share({ text: 'Salvei uma música do Brasil por ano. Salva as suas e vê se a gente combina:', url });
+      await navigator.clipboard.writeText(url);
+      avisa('Link copiado. Mande para um amigo comparar com você.');
+    } catch (e) { if (e.name !== 'AbortError') prompt('Copie o link:', url); }
+  }
 };
 document.addEventListener('click', e => {
   if (show && !e.target.closest('[data-acao=todas]')) return proxima();
@@ -335,4 +398,4 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => { if (e.target.id === 'ir-ano') jogo(+e.target.value); });
 window.addEventListener('hashchange', () => location.reload());
 
-amigo ? resultado(amigo, true) : inicio();
+chegou ? (daParaComparar() ? combina() : resultado(amigo, true)) : inicio();

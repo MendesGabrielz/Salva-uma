@@ -17,3 +17,10 @@ function venceDuelo({ fila, passou }, vencedor) {
   if (fila.length === 1) { passou.push(fila[0]); fila = []; }
   return fila.length ? { fila, passou } : { fila: passou, passou: [] };
 }
+
+// Compara só os anos em que os dois escolheram.
+function comparaAlbuns(a, b) {
+  const juntos = [...a].map((_, i) => i).filter(i => a[i] !== '-' && b[i] !== '-');
+  const iguais = juntos.filter(i => a[i] === b[i]);
+  return { juntos, iguais, pct: juntos.length ? Math.round(iguais.length / juntos.length * 100) : 0 };
+}
