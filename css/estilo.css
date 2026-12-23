@@ -152,6 +152,9 @@ body.zap { background: radial-gradient(circle at 20px 24px, transparent 0 7px, #
 .votos::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #fff; }
 .votos.lider::before { background: #ffcf00; }
 .votos b { position: relative; display: block; padding: 0 .5rem; font: 700 1.25rem/34px "Barlow Semi Condensed", sans-serif; text-align: left; }
+.musica.favorita { outline: 5px solid #ffcf00; box-shadow: 0 0 0 8px #000; }
+.vinil.favorita { background: #ffcf00; } .vinil.favorita .lider::before { background: #fff; }
+.faixa { position: absolute; z-index: 5; left: -5px; bottom: 100%; padding: .1rem .6rem; background: #ffcf00; color: #000; font: 700 1rem/1.25 "Barlow Semi Condensed", sans-serif; box-shadow: 0 0 0 3px #000; clip-path: inset(-3px -3px 0); }
 .spotify { position: absolute; z-index: 2; bottom: -9px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: #000; border: 2px solid #000; rotate: -16deg; }
 .spotify::before { content: ""; position: absolute; inset: -8px; } /* área de toque maior que o desenho */
 .spotify svg { display: block; width: 100%; height: 100%; fill: #1ed760; }

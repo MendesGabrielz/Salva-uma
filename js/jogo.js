@@ -34,11 +34,12 @@ const daParaComparar = () => amigo && comparaAlbuns(escolhas, amigo).juntos.leng
 
 /* ---------- Áudio ---------- */
 const audio = new Audio();
-let tocando = null;
+let tocando = null, cortar;
 audio.ontimeupdate = () => { const i = $('.disco.tocando i'); if (i && audio.duration) i.style.width = audio.currentTime / audio.duration * 100 + '%'; };
 audio.onended = paraPrevia;
 
 function paraPrevia() {
+  clearTimeout(cortar);
   audio.pause();
   tocando = null;
   document.querySelectorAll('.disco.tocando').forEach(d => { d.classList.remove('tocando'); d.setAttribute('aria-pressed', 'false'); d.querySelector('i').style.width = 0; });
@@ -230,6 +231,19 @@ async function mostraVotos(i, votou) {
   grade.querySelectorAll('.ficha').forEach((f, n) => f.insertAdjacentHTML('beforeend', `<p class="votos ${conta[n] === maior ? 'lider' : ''}" style="--p:${pct[n]}%"><b>${pct[n]}%</b></p>`));
   const meu = pct[+escolhas[i]];
   barra.innerHTML = `<span>${total === 1 ? `Você abriu a votação de ${ANOS[i]}` : `${meu}% salvaram a mesma que você, em ${total.toLocaleString('pt-BR')} votos`}</span>${seguir}`;
+  if (total > 1) destacaFavorita(i, conta, votou);
+}
+
+// Contorna a mais salva pela comunidade e, logo depois do voto, toca um pedaço dela.
+async function destacaFavorita(i, conta, toca) {
+  const maior = Math.max(...conta), favoritas = conta.flatMap((c, n) => c === maior ? [n] : []);
+  const cartas = document.querySelectorAll('.grade .musica');
+  favoritas.forEach(n => { cartas[n].classList.add('favorita'); cartas[n].insertAdjacentHTML('beforeend', `<b class="faixa">${favoritas.length > 1 ? 'Empatada' : 'Mais salva'}</b>`); });
+  if (!toca || tocando) return;
+  const n = favoritas.includes(+escolhas[i]) ? +escolhas[i] : favoritas[0], m = DO_ANO[i][n];
+  cartas[n].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  await tocaPrevia(m, cartas[n].querySelector('.disco'));
+  if (tocando === m) cortar = setTimeout(paraPrevia, 8000);
 }
 
 function resultado(base = escolhas, deAmigo = false) {
