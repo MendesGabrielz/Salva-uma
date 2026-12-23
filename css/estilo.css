@@ -148,8 +148,7 @@ body.zap { background: radial-gradient(circle at 20px 24px, transparent 0 7px, #
 .mostrando .salvar { visibility: hidden; }
 .vinil.palco .ficha { color: #fff; }
 .mostrando .disco { cursor: pointer; }
-.votos + .salvar { margin-top: 0; }
-.votos { position: relative; height: 34px; margin: auto 0 .5rem; background: #0002; box-shadow: inset 0 0 0 2px #000; color: #000; overflow: hidden; }
+.votos { position: relative; height: 34px; margin-top: auto; background: #0002; box-shadow: inset 0 0 0 2px #000; color: #000; overflow: hidden; }
 .votos::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #fff; }
 .votos.lider::before { background: #ffcf00; }
 .votos b { position: relative; display: block; padding: 0 .5rem; font: 700 1.25rem/34px "Barlow Semi Condensed", sans-serif; text-align: left; }

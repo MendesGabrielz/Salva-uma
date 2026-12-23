@@ -145,7 +145,7 @@ function jogo(i, votou = false) {
         <button data-acao="inicio">Sair</button>
       </nav>
     </header>
-    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">${s ? 'Salva' : 'Salvar'}</button>`, s ? 'escolhida' : ''); }).join('')}</ul>
+    <ul class="grade">${DO_ANO[i].map((m, n) => { const s = escolhas[i] === String(n); return cartao(i, n, escolhas[i] === '-' ? `<button class="salvar" data-acao="salvar" data-n="${n}" aria-label="Salvar ${esc(m.t)}">Salvar</button>` : '', s ? 'escolhida' : ''); }).join('')}</ul>
     <div id="barra" role="status"></div>`, c);
   if (escolhas[i] !== '-') mostraVotos(i, votou);
   else if (!vistos.has(i)) apresenta(i);
@@ -158,6 +158,7 @@ const avanca = i => i + 1 < ANOS.length ? jogo(i + 1) : fim();
 /* ---------- Apresentação: uma música por vez, no meio da tela ---------- */
 const vistos = new Set();
 const SEGUNDOS = 5;
+let fimDoShow = 0;
 
 function apresenta(i) {
   vistos.add(i);
@@ -190,7 +191,8 @@ function encerraShow() {
   show.cartas.forEach(c => { c.classList.remove('palco'); c.style.translate = c.style.scale = ''; });
   show = null;
   document.body.classList.remove('mostrando');
-  $('#barra').innerHTML = '<span>Qual você salva?</span>';
+  fimDoShow = Date.now();
+  $('#barra').innerHTML = '<span>Qual você salva? Só dá para trocar começando do zero.</span>';
 }
 
 /* ---------- Votos ---------- */
@@ -218,7 +220,7 @@ async function mostraVotos(i, votou) {
   if (!grade.isConnected) return;
   const conta = DO_ANO[i].map(m => votos[m.dz] || 0), total = conta.reduce((a, b) => a + b, 0), maior = Math.max(...conta);
   const pct = conta.map(c => Math.round(c / total * 100));
-  grade.querySelectorAll('.salvar').forEach((b, n) => b.insertAdjacentHTML('beforebegin', `<p class="votos ${conta[n] === maior ? 'lider' : ''}" style="--p:${pct[n]}%"><b>${pct[n]}%</b></p>`));
+  grade.querySelectorAll('.ficha').forEach((f, n) => f.insertAdjacentHTML('beforeend', `<p class="votos ${conta[n] === maior ? 'lider' : ''}" style="--p:${pct[n]}%"><b>${pct[n]}%</b></p>`));
   const meu = pct[+escolhas[i]];
   barra.innerHTML = `<span>${total === 1 ? `Você abriu a votação de ${ANOS[i]}` : `${meu}% salvaram a mesma que você, em ${total.toLocaleString('pt-BR')} votos`}</span>${seguir}`;
 }
@@ -359,6 +361,8 @@ const acoes = {
   albumAmigo: () => resultado(amigo, true),
   todas: () => { show.cartas.forEach(c => c.classList.add('visto')); encerraShow(); },
   salvar: d => {
+    // O voto não muda na mesma partida, para ninguém ir com a maioria. Também ignora o clique que sobrou de quem estava passando as músicas depressa.
+    if (escolhas[atual] !== '-' || Date.now() - fimDoShow < 600) return;
     escolhas = trocaEscolha(escolhas, atual, d.dataset.n);
     guarda('escolhas', escolhas);
     jogo(atual, true);
@@ -366,7 +370,7 @@ const acoes = {
   continuar: () => { history.replaceState(null, '', location.pathname); const i = proximoVazio(); i < 0 ? fim() : jogo(i); },
   inicio: () => { history.replaceState(null, '', location.pathname); inicio(); },
   resultado: () => resultado(),
-  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo?`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); comecaEm(0); inicio(); } },
+  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo? Seus votos novos substituem os antigos.`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); comecaEm(0); inicio(); } },
   mata: d => {
     const base = d.dataset.amigo ? amigo : escolhas;
     let velho = null;
