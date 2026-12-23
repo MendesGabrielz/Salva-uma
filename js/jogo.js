@@ -28,7 +28,7 @@ const proximoVazio = () => escolhas.indexOf('-', comeco);
 // O álbum recebido por link fica guardado para comparar no fim. Abrir o próprio link não conta como amigo.
 const doLink = validaEscolhas(new URLSearchParams(location.hash.slice(1)).get('s'), ANOS.length);
 const chegou = doLink && doLink !== escolhas && quantas(doLink) ? doLink : null;
-if (chegou) guarda('amigo', chegou);
+if (chegou) guarda('amigo', marca(chegou));
 const amigo = chegou || validaEscolhas(le('amigo'), ANOS.length);
 const daParaComparar = () => amigo && comparaAlbuns(escolhas, amigo).juntos.length > 0;
 
@@ -387,7 +387,7 @@ function campea(base, i) {
 }
 
 /* ---------- Compartilhar ---------- */
-const meuLink = base => `${location.origin}${location.pathname}#s=${base}`;
+const meuLink = base => `${location.origin}${location.pathname}#s=${marca(base)}`;
 const carregaImg = src => new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
 
 async function fazImagem(base, i) {
@@ -500,13 +500,13 @@ const acoes = {
     // O voto não muda na mesma partida, para ninguém ir com a maioria. Também ignora o clique que sobrou de quem estava passando as músicas depressa.
     if (escolhas[atual] !== '-' || Date.now() - fimDoShow < 600) return;
     escolhas = trocaEscolha(escolhas, atual, d.dataset.n);
-    guarda('escolhas', escolhas);
+    guarda('escolhas', marca(escolhas));
     jogo(atual, true);
   },
   continuar: () => { history.replaceState(null, '', location.pathname); const i = proximoVazio(); i < 0 ? fim() : jogo(i); },
   inicio: () => { history.replaceState(null, '', location.pathname); inicio(); },
   resultado: () => resultado(),
-  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo? Seus votos novos substituem os antigos.`)) { escolhas = VAZIO; guarda('escolhas', escolhas); guarda('mata', ''); comecaEm(0); inicio(); } },
+  zerar: () => { if (confirm(`Apagar suas ${quantas(escolhas)} escolhas e começar de novo? Seus votos novos substituem os antigos.`)) { escolhas = VAZIO; guarda('escolhas', marca(escolhas)); guarda('mata', ''); comecaEm(0); inicio(); } },
   mata: d => {
     const base = d.dataset.amigo ? amigo : escolhas;
     let velho = null;

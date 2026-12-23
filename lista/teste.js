@@ -1,8 +1,8 @@
 // node lista/teste.js
 const fs = require('fs'), vm = require('vm'), assert = require('assert');
 const c = vm.createContext({});
-vm.runInContext(['musicas.js', 'regras.js'].map(f => fs.readFileSync(__dirname + '/../js/' + f, 'utf8')).join('\n') + '\nthis.x={MUSICAS,validaEscolhas,trocaEscolha,embaralha,venceDuelo,comparaAlbuns,apura,calculaAlma}', c);
-const { MUSICAS, validaEscolhas, trocaEscolha, embaralha, venceDuelo, comparaAlbuns, apura, calculaAlma } = c.x;
+vm.runInContext(['musicas.js', 'regras.js'].map(f => fs.readFileSync(__dirname + '/../js/' + f, 'utf8')).join('\n') + '\nthis.x={MUSICAS,validaEscolhas,marca,trocaEscolha,embaralha,venceDuelo,comparaAlbuns,apura,calculaAlma}', c);
+const { MUSICAS, validaEscolhas, marca, trocaEscolha, embaralha, venceDuelo, comparaAlbuns, apura, calculaAlma } = c.x;
 for (let ano = 1970; ano <= 2026; ano++) assert.equal(MUSICAS.filter(m => m.ano === ano).length, 10, `ano ${ano}`);
 for (const m of MUSICAS) assert(m.capa && m.dz && m.e, `sem capa, áudio ou estilo: ${m.ano} ${m.t}`);
 for (let n = 2; n <= 57; n++) {
@@ -28,9 +28,15 @@ const so = e => Array(10).fill({ e }), um = [{ e: 'rock' }, ...Array(9).fill({ e
 assert.deepEqual(puro(calculaAlma([[{ e: 'sertanejo', ano: 2012 }, so('sertanejo')], [{ e: 'sertanejo', ano: 2013 }, so('sertanejo')], [{ e: 'rock', ano: 1985 }, um]])),
   { alma: 'rock', decada: 1980, estilos: [{ e: 'sertanejo', n: 2, pct: 67 }, { e: 'rock', n: 1, pct: 33 }] });
 
-// Álbum de 56 anos perde só o que caiu em posição trocada; o de 57 já é da lista nova.
+// Álbum sem marca perde só o que caiu em posição trocada; o marcado já é da lista de hoje.
 assert.equal(validaEscolhas('0'.repeat(56), 57).slice(45), '0-00-000-00-');
 assert.equal(validaEscolhas('0'.repeat(57), 57), '0'.repeat(57));
+assert.equal(validaEscolhas('8'.repeat(57), 57).slice(0, 5), '888-8');
+assert.equal(validaEscolhas(marca('8'.repeat(57)), 57), '8'.repeat(57));
+assert.equal(validaEscolhas('b', 57), null);
+// Nenhuma música aparece em dois anos.
+const chaves = MUSICAS.map(m => m.dz);
+assert.equal(new Set(chaves).size, chaves.length, 'música repetida');
 
 // Votos: recusa entrada ruim antes de tocar no banco e monta a resposta certa.
 (async () => {

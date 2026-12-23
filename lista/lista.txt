@@ -36,7 +36,7 @@
 1973|Uma vida só (Pare de tomar a pílula)|Odair José||romantica
 1973|Esse cara|Maria Bethânia|4681154|mpb
 1973|Proposta|Roberto Carlos|72317962|romantica
-1973|Estrada da Vida|Milionário & José Rico||sertanejo
+1973|Tristeza, Pé no Chão|Clara Nunes|378754131|pagode
 1973|Eu Bebo Sim|Elizeth Cardoso||pagode
 1974|Feelings|Morris Albert||pop
 1974|No silêncio da madrugada|Luiz Ayrão||pagode
@@ -62,8 +62,8 @@
 1976|Meu Mundo e Nada Mais|Guilherme Arantes||mpb
 1976|À Flor da Terra (O que Será?)|Chico Buarque e Milton Nascimento||mpb
 1976|Nuvem passageira|Hermes Aquino||mpb
-1976|Sobradinho|Sá E Guarabyra||mpb
-1976|Pavão Mysteriozo|Ednardo|13310426|mpb
+1976|Eu Nasci Há 10 Mil Anos Atrás|Raul Seixas|83944585|rock
+1976|Pecado Capital|Paulinho da Viola|3312681|pagode
 1976|As Rosas Não Falam|Beth Carvalho||pagode
 1976|Não deixe o Samba morrer|Alcione||pagode
 1976|Os Seus Botões|Roberto Carlos|103394066|romantica
@@ -161,7 +161,7 @@
 1986|Eduardo e Mônica|Legião Urbana||rock
 1986|Quando Gira o Mundo|Fábio Jr.||romantica
 1986|Alagados|Os Paralamas do Sucesso|420261202|rock
-1986|Sina|Djavan|74617693|mpb
+1986|Toda Forma de Poder|Engenheiros do Hawaii|13310114|rock
 1986|Aa uu|Titãs||rock
 1986|Só Pro Meu prazer|Heróis da Resistência||rock
 1986|Perigo|Zizi Possi||pop
@@ -169,9 +169,9 @@
 1986|Joga Fora|Sandra de Sá||soul
 1986|Decadence Avec Elegance|Lobão e Os Ronaldos|61017828|rock
 1987|Que País É Este|Legião Urbana|3529915|rock
-1987|Um certo alguém|Lulu Santos||pop
+1987|Infinita Highway|Engenheiros do Hawaii|13310165|rock
 1987|O Amor e o Poder|Rosana||romantica
-1987|Codinome Beija-Flor|Cazuza||rock
+1987|O Nosso Amor a Gente Inventa|Cazuza|13623266|rock
 1987|Kátia Flávia|Fausto Fawcett e os Robôs Efêmeros||rock
 1987|Flores em você|Ira!||rock
 1987|Faraó Divindade Do Egito|Olodum|745174152|axe
@@ -180,12 +180,12 @@
 1987|Homem Primata|Titãs||rock
 1988|Faz Parte do Meu Show|Cazuza||rock
 1988|Mordida De Amor (Love Bites)|Yahoo|827458072|rock
-1988|Aquarela do Brasil|Gal Costa||mpb
-1988|Marvin (Patches)|Titãs|36364131|rock
+1988|Quase um Segundo|Os Paralamas do Sucesso|17773314|rock
+1988|A Cura|Lulu Santos|13540015|pop
 1988|Mais uma vez|Placa Luminosa||pop
 1988|Tá combinado|Maria Bethânia||mpb
 1988|Odé e Adão|Luiz Caldas||axe
-1988|Intuição|Oswaldo Montenegro||mpb
+1988|Pense e Dance|Barão Vermelho|16093282|rock
 1988|Manuel|Ed Motta||soul
 1988|Eu preciso dizer que te amo|Marina Lima||pop
 1989|Bem Que Se Quis|Marisa Monte||mpb
@@ -309,13 +309,13 @@
 2000|Você Virou Saudade|Só Pra Contrariar||pagode
 2000|Me Lambe|Raimundos||rock
 2001|Quem De Nós Dois|Ana Carolina||mpb
-2001|Malandragem|Cássia Eller||rock
+2001|O Amor Não Deixa|Wanessa Camargo|13304456|pop
 2001|Acima do sol|Skank|14926079|rock
 2001|Por te amar assim|Marlon e Maicon||sertanejo
 2001|Vou Te Procurar|Os Travessos||pagode
 2001|Minha Timidez|KLB||pop
 2001|Faça O Que Eu Digo!|Exaltasamba||pagode
-2001|Dormi na Praça|Bruno & Marrone||sertanejo
+2001|Dormi na Praça|Bruno & Marrone|13290507|sertanejo
 2001|O amor faz|Sandy e Junior||pop
 2001|Xote dos Milagres|Falamansa||forro
 2002|Toque de Mágica|Pedro & Thiago||sertanejo
@@ -345,7 +345,7 @@
 2004|Enquanto houver sol|Titãs||rock
 2004|Você pra Sempre|Sandy & Junior||pop
 2004|Musa do verão|Felipe Dylon||pop
-2004|Você me vira a cabeça|Alcione||pagode
+2004|Amanhã Não Se Sabe|LS Jack|420017282|pop
 2004|Encostar Na Tua|Ana Carolina||mpb
 2004|Do Seu Lado|Jota Quest||rock
 2005|Fui Eu|Zezé Di Camargo & Luciano||sertanejo
@@ -355,27 +355,27 @@
 2005|Um Minuto Para o Fim do Mundo|CPM 22||rock
 2005|Cadê Meu Amor|Zeca Pagodinho|4703334|pagode
 2005|Festa no Apê|Latino||pop
-2005|Sangue Bom|Marcelo D2|2904315531|rap
+2005|Uma Vez Mais|Ivo Pessoa|429906712|romantica
 2005|Na Frente do Reto|O Rappa||rock
 2005|Meu Ébano|Alcione||pagode
 2006|O Sol|Jota Quest||rock
 2006|É Isso Aí|Ana Carolina, Seu Jorge||mpb
 2006|Me Namora|Edu Ribeiro||reggae
-2006|Ai, Ai, Ai|Vanessa Da Mata||mpb
+2006|Vilarejo|Marisa Monte|952022132|mpb
 2006|Se Ela Dança Eu Danço|MC Leozinho|3420320901|funk
 2006|Não Resisto a Nós Dois|Wanessa Camargo||pop
 2006|Quando A Chuva Passar|Ivete Sangalo||axe
 2006|Memórias|Pitty||rock
-2006|Desenho de Deus|Armandinho||reggae
+2006|Uma Canção é Pra Isso|Skank|13255325|pop
 2006|Arrasta uma cadeira|Chitãozinho & Xororó e Roberto Carlos||sertanejo
 2007|Razões e emoções|NX Zero||rock
 2007|Natiruts Reggae Power|Natiruts||reggae
-2007|Eu Sei|Papas da Língua||rock
+2007|Rosas|Ana Carolina|5674660|mpb
 2007|Deixo|Ivete Sangalo||axe
 2007|Depois do Amor|Belo (part. Perlla)|13350344|pagode
 2007|Se Quiser|Tania Mara||pop
 2007|Pra Não Morrer de Amor|Bruno & Marrone||sertanejo
-2007|Leilão|Cesar Menotti e Fabiano||sertanejo
+2007|Tá Perdoado|Maria Rita|3835216|pagode
 2007|Aqui|Capital Inicial||rock
 2007|Pontes Indestrutíveis|Charlie Brown Jr||rock
 2008|Boa Sorte / Good Luck|Vanessa Da Mata||mpb
@@ -386,10 +386,10 @@
 2008|Cedo ou tarde|NX Zero||rock
 2008|Coração Bandido|Leonardo||sertanejo
 2008|Coisas que eu sei|Danni Carlos||pop
-2008|Chega|Zezé Di Camargo e Luciano||sertanejo
+2008|De Tanto Te Querer|Jorge & Mateus|7296195|sertanejo
 2008|Ciumenta|Cesar Menotti e Fabiano||sertanejo
 2009|Chora Me Liga|João Bosco e Vinícius|3567685|sertanejo
-2009|Versos simples|Chimarruts||reggae
+2009|A Lhe Esperar|Os Paralamas do Sucesso|1533430332|rock
 2009|Borboletas|Victor & Leo||sertanejo
 2009|Agenda|Belo e Ornella||pagode
 2009|Não tente me impedir|Bruno e Marrone|6087111|sertanejo

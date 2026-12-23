@@ -3,9 +3,15 @@
 // Álbum e link de antes de 2026 entrar têm 56 anos. Nessa mudança a lista de 2016 a 2025 foi refeita:
 // a escolha que caiu em uma posição trocada (ano: posições) fica em branco, para não virar outra música.
 const TROCADAS = { 46: '02679', 47: '236', 48: '235679', 49: '0235789', 50: '45679', 51: '2469', 52: '1356789', 53: '045789', 54: '12457', 55: '123467' };
+// Correção dos anos de lançamento: álbum e link gravados depois dela terminam em "b"; sem o "b", são da lista anterior.
+const TROCADAS_B = { 3: '8', 6: '45', 16: '3', 17: '13', 18: '237', 31: '1', 34: '7', 35: '7', 36: '38', 37: '27', 38: '8', 39: '1' };
+const marca = s => s + 'b';
+const limpa = (s, trocadas) => [...s].map((c, i) => trocadas[i]?.includes(c) ? '-' : c).join('');
 const validaEscolhas = (s, anos) => {
-  if (!new RegExp(`^[0-9-]{1,${anos}}$`).test(s || '')) return null;
-  if (s.length === 56) s = [...s].map((c, i) => TROCADAS[i]?.includes(c) ? '-' : c).join('');
+  if (!new RegExp(`^[0-9-]{1,${anos}}b?$`).test(s || '')) return null;
+  if (s.endsWith('b')) return s.slice(0, -1).padEnd(anos, '-');
+  if (s.length === 56) s = limpa(s, TROCADAS);
+  s = limpa(s, TROCADAS_B);
   return s.padEnd(anos, '-');
 };
 
